@@ -36,6 +36,12 @@ export function scrollToTop({ immediate = true } = {}) {
   else window.scrollTo({ top: 0, behavior: immediate ? 'instant' : 'smooth' })
 }
 
+/** Smoothly scroll to a page position (px), with or without Lenis */
+export function scrollToY(top) {
+  if (lenis) lenis.scrollTo(top, { duration: 1.4 })
+  else window.scrollTo({ top, behavior: 'smooth' })
+}
+
 /** Pause page scrolling while a modal/drawer is open */
 export function lockScroll(locked) {
   if (!lenis) return

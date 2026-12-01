@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { Mail, Phone, MapPin, Clock } from 'lucide-react'
 import PageHero from '../components/ui/PageHero'
+import { CONTACT } from '../data/site'
 import { Reveal } from '../components/ui/Reveal'
 import useDocumentTitle from '../hooks/useDocumentTitle'
 
@@ -18,10 +19,10 @@ const PRESETS = {
   },
 }
 
-// Placeholder contact details — replace with the brand's real details.
+// Contact details (email and kitchen address are still placeholders)
 const DETAILS = [
   [Mail, 'Email', 'hello@thepalmstory.in'],
-  [Phone, 'Phone / WhatsApp', '+91 00000 00000'],
+  [Phone, 'Phone / WhatsApp', CONTACT.phone, CONTACT.phoneHref],
   [MapPin, 'Kitchen', 'Tamil Nadu, India'],
   [Clock, 'Hours', 'Mon – Sat · 10am – 7pm IST'],
 ]
@@ -40,22 +41,31 @@ export default function Contact() {
   return (
     <>
       <PageHero eyebrow="We’d love to hear from you" title="Contact Us" text="Questions about an order, gifting or bulk enquiries — write to us and we’ll respond within a working day." crumbs={[['Contact']]} />
-      <section className="container-site grid gap-16 py-16 lg:grid-cols-[1fr_1.3fr] lg:gap-24 lg:py-24">
+      <section className="container-site grid gap-16 py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-24 lg:py-24">
         <div>
           <ul className="space-y-8">
-            {DETAILS.map(([Icon, l, v], i) => (
+            {DETAILS.map(([Icon, l, v, href], i) => (
               <Reveal key={l} delay={i * 0.08}>
                 <li className="flex gap-5 border-b border-gold/30 pb-6">
                   <Icon size={20} strokeWidth={1.2} className="mt-1 text-gold" />
                   <div>
                     <p className="field-label">{l}</p>
-                    <p className="mt-1 font-serif text-2xl">{v}</p>
+                    {href ? (
+                      <>
+                        <a href={href} className="mt-1 block font-serif text-2xl hover:text-gold">{v}</a>
+                        <a href={CONTACT.whatsappHref} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block text-[11px] font-semibold tracking-[0.18em] text-gold uppercase underline underline-offset-4 hover:text-cocoa">
+                          Chat on WhatsApp
+                        </a>
+                      </>
+                    ) : (
+                      <p className="mt-1 font-serif text-2xl">{v}</p>
+                    )}
                   </div>
                 </li>
               </Reveal>
             ))}
           </ul>
-          <p className="mt-6 text-xs text-cocoa-70">Contact details shown are placeholders.</p>
+          <p className="mt-6 text-xs text-cocoa-70">The email and kitchen address shown are placeholders.</p>
         </div>
 
         <Reveal>

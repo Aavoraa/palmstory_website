@@ -4,6 +4,7 @@ import { motion, useInView, useScroll, useTransform, useMotionValueEvent, useAni
 import { Leaf, Soup, MapPin, CookingPot, Milk, Layers, Gift, Ban, Droplet, TreePalm, Sprout } from 'lucide-react'
 import MagneticButton from '../ui/MagneticButton'
 import { EASE } from '../ui/Reveal'
+import GoldUnderline from '../ui/GoldUnderline'
 
 export const PILLARS = [
   { n: 'I', title: 'Our Philosophy', text: 'Sweets should taste of where they come from. We cook slowly, in small batches, the way it has always been done.' },
@@ -30,7 +31,7 @@ const PROVENANCE = [
 
 /**
  * "A Story of Heritage. A Taste of Tradition."
- * Entrance: the heading rises in, the leaf stroke draws, the badges flip up and
+ * Entrance: the heading rises in, the gold underline draws, the badges flip up and
  * the provenance card writes itself — each ledger row inks in left to right —
  * before the wax seal is stamped onto its corner.
  */
@@ -56,7 +57,7 @@ export default function AboutSection() {
         className="pointer-events-none absolute -top-6 -left-10 w-52 -scale-x-100 opacity-80 mix-blend-multiply sm:w-72"
       />
 
-      <div className="container-site relative grid items-start gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
+      <div className="container-site relative grid items-start gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-14">
         {/* ── left: story ── */}
         <div className="relative z-10 pb-44 sm:pb-56 lg:pb-60">
           <motion.p
@@ -82,8 +83,8 @@ export default function AboutSection() {
                 A Story of Heritage.
               </motion.span>
             </span>
-            <span className="block overflow-hidden pb-[0.12em]">
-              <motion.span className="block w-fit" variants={{ hide: { y: '110%' }, show: { y: '0%' } }} transition={{ duration: 1, delay: 0.12, ease: EASE }}>
+            <span className="block overflow-hidden pb-[0.4em]">
+              <motion.span className="relative block w-fit" variants={{ hide: { y: '110%' }, show: { y: '0%' } }} transition={{ duration: 1, delay: 0.12, ease: EASE }}>
                 <motion.span
                   className="block bg-[linear-gradient(100deg,#A87935_0%,#D9B77E_35%,#A87935_55%,#8A5F2A_100%)] bg-[length:250%_100%] bg-clip-text pr-2 text-[2.4rem] text-transparent italic sm:text-5xl xl:text-[3.6rem]"
                   animate={{ backgroundPosition: ['0% 0%', '100% 0%', '0% 0%'] }}
@@ -91,12 +92,9 @@ export default function AboutSection() {
                 >
                   A Taste of Tradition.
                 </motion.span>
+                <GoldUnderline delay={0.6} className="absolute -bottom-[0.22em] left-0 w-[calc(100%-0.5rem)]" />
               </motion.span>
             </span>
-            <svg viewBox="0 0 220 24" className="-mt-1 ml-[52%] h-5 w-40 sm:w-48" aria-hidden="true">
-              <motion.path d="M4 18 C 70 6, 140 4, 190 10" stroke="#5E7A2E" strokeWidth="3" fill="none" strokeLinecap="round" variants={{ hide: { pathLength: 0 }, show: { pathLength: 1 } }} transition={{ duration: 1, delay: 0.6, ease: EASE }} />
-              <motion.path d="M186 10 C 196 1, 212 0, 218 4 C 210 12, 198 14, 186 10 Z" fill="#6E8C34" variants={{ hide: { scale: 0, opacity: 0 }, show: { scale: 1, opacity: 1 } }} transition={{ duration: 0.5, delay: 1.4 }} style={{ transformOrigin: '186px 10px' }} />
-            </svg>
           </motion.h2>
 
           <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.9, delay: 0.3, ease: EASE }}>

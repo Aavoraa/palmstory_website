@@ -41,7 +41,7 @@ export default function Hero() {
       {/* columns sized by aspect ratio (9:16 video + 1672:941 banner) so both share one height */}
       <div
         style={{ maxWidth: 'min(1440px, calc((100svh - 200px) * (9 / 16 + 1672 / 941) + 20px))' }}
-        className="mx-auto grid w-full gap-4 lg:grid-cols-[0.5625fr_1.7768fr] lg:gap-5"
+        className="mx-auto grid w-full gap-4 lg:grid-cols-[minmax(0,0.5625fr)_minmax(0,1.7768fr)] lg:gap-5"
       >
       <BrandVideo />
       <div
@@ -98,24 +98,18 @@ export default function Hero() {
           </motion.div>
         </AnimatePresence>
 
-        {/* arrows (phones use swipe) */}
-        <button
-          onClick={() => go(-1)}
-          aria-label="Previous banner"
-          className="absolute top-1/2 left-2 z-10 hidden h-8 w-8 -translate-y-1/2 place-items-center rounded-full bg-white/85 text-espresso shadow-md backdrop-blur transition-all hover:bg-cocoa hover:text-ivory sm:left-4 sm:grid sm:h-11 sm:w-11 lg:opacity-0 lg:group-hover:opacity-100 lg:focus-visible:opacity-100"
-        >
-          <ChevronLeft size={18} strokeWidth={1.6} />
-        </button>
-        <button
-          onClick={() => go(1)}
-          aria-label="Next banner"
-          className="absolute top-1/2 right-2 z-10 hidden h-8 w-8 -translate-y-1/2 place-items-center rounded-full bg-white/85 text-espresso shadow-md backdrop-blur transition-all hover:bg-cocoa hover:text-ivory sm:right-4 sm:grid sm:h-11 sm:w-11 lg:opacity-0 lg:group-hover:opacity-100 lg:focus-visible:opacity-100"
-        >
-          <ChevronRight size={18} strokeWidth={1.6} />
-        </button>
-
+        {/* controls: one compact bar in the bottom-right corner, clear of the banner's own text
+            (arrows on tablet/desktop; phones swipe) */}
+        <div className="absolute right-2 bottom-2 z-10 flex items-center gap-1 rounded-full bg-espresso/45 p-1 backdrop-blur sm:right-4 sm:bottom-4 sm:gap-1.5">
+          <button
+            onClick={() => go(-1)}
+            aria-label="Previous banner"
+            className="hidden h-8 w-8 place-items-center rounded-full bg-white/90 text-espresso transition-colors hover:bg-cocoa hover:text-ivory sm:grid"
+          >
+            <ChevronLeft size={16} strokeWidth={1.8} />
+          </button>
         {/* pagination with timing bar */}
-        <div className="absolute bottom-2 left-1/2 z-10 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-espresso/35 px-2.5 py-1.5 backdrop-blur sm:bottom-4 sm:gap-2" role="tablist" aria-label="Choose banner">
+        <div className="flex items-center gap-1.5 px-1.5 py-1 sm:gap-2" role="tablist" aria-label="Choose banner">
           {HERO_BANNERS.map((b, i) => (
             <button key={b.id} role="tab" aria-selected={i === index} aria-label={`Banner ${i + 1}: ${b.label}`} onClick={() => to(i)} className="relative grid h-3 place-items-center">
               <span className={`block h-[3px] rounded-full bg-white/45 transition-all duration-500 ${i === index ? 'w-7 sm:w-10' : 'w-[6px]'}`} />
@@ -130,6 +124,14 @@ export default function Hero() {
               )}
             </button>
           ))}
+        </div>
+          <button
+            onClick={() => go(1)}
+            aria-label="Next banner"
+            className="hidden h-8 w-8 place-items-center rounded-full bg-white/90 text-espresso transition-colors hover:bg-cocoa hover:text-ivory sm:grid"
+          >
+            <ChevronRight size={16} strokeWidth={1.8} />
+          </button>
         </div>
       </div>
       </div>

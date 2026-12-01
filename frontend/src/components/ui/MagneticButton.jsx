@@ -1,28 +1,18 @@
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, useMotionValue, useSpring } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 
 /**
- * Pill CTA that leans toward the cursor, sweeps a gold shimmer on hover,
- * slides its arrow and ripples on click. Keyboard focus gets the same glow.
+ * Pill CTA. Stays still on hover (no cursor-following movement): a gold shimmer
+ * sweeps across, the arrow slides and the colour deepens; ripples on click.
+ * Keyboard focus gets the same glow. (Name kept so existing imports keep working.)
  */
 export default function MagneticButton({ to, children, className = '', variant = 'solid', icon: Icon }) {
   const outline = variant === 'outline'
   const ref = useRef(null)
-  const x = useSpring(useMotionValue(0), { stiffness: 220, damping: 16, mass: 0.4 })
-  const y = useSpring(useMotionValue(0), { stiffness: 220, damping: 16, mass: 0.4 })
   const [ripples, setRipples] = useState([])
 
-  const move = (e) => {
-    const r = ref.current.getBoundingClientRect()
-    x.set((e.clientX - (r.left + r.width / 2)) * 0.28)
-    y.set((e.clientY - (r.top + r.height / 2)) * 0.38)
-  }
-  const reset = () => {
-    x.set(0)
-    y.set(0)
-  }
   const ripple = (e) => {
     const r = ref.current.getBoundingClientRect()
     const id = Date.now()
@@ -31,7 +21,7 @@ export default function MagneticButton({ to, children, className = '', variant =
   }
 
   return (
-    <motion.span style={{ x, y }} className="inline-block" onMouseMove={move} onMouseLeave={reset}>
+    <span className="inline-block">
       <Link
         ref={ref}
         to={to}
@@ -48,7 +38,7 @@ export default function MagneticButton({ to, children, className = '', variant =
         )}
         {/* shimmer sweep */}
         <span className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-gold-soft/40 to-transparent transition-transform duration-700 ease-out group-hover/cta:translate-x-[320%]" />
-        {Icon && <Icon size={17} strokeWidth={1.6} className="relative transition-transform duration-500 group-hover/cta:-rotate-12 group-hover/cta:scale-110" />}
+        {Icon && <Icon size={17} strokeWidth={1.6} className="relative" />}
         <span className="relative">{children}</span>
         <span className="relative grid h-6 w-6 place-items-center overflow-hidden rounded-full">
           <ArrowRight size={15} strokeWidth={1.8} className="absolute transition-transform duration-300 group-hover/cta:translate-x-6" />
@@ -65,6 +55,6 @@ export default function MagneticButton({ to, children, className = '', variant =
           />
         ))}
       </Link>
-    </motion.span>
+    </span>
   )
 }

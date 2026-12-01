@@ -1,10 +1,10 @@
-import { useEffect, useRef, useState } from 'react'
-import { motion, useScroll, useTransform, useMotionValueEvent } from 'framer-motion'
+import { useEffect, useRef } from 'react'
+import { motion, useScroll, useTransform } from 'framer-motion'
 import { ShoppingBag, Gift } from 'lucide-react'
 import SmartImage from '../components/ui/SmartImage'
 import MagneticButton from '../components/ui/MagneticButton'
 import { Reveal } from '../components/ui/Reveal'
-import { STORY } from '../data/site'
+import StoryChapters from '../components/story/StoryChapters'
 import { EASE } from '../components/ui/Reveal'
 import useDocumentTitle from '../hooks/useDocumentTitle'
 
@@ -12,8 +12,7 @@ import useDocumentTitle from '../hooks/useDocumentTitle'
  * Our Story — told quietly, in one continuous scroll.
  *   Opener   the word "Palm", filled with the palm grove, is zoomed into
  *            until the photo surrounds you
- *   Chapters five pinned scenes; each sentence writes itself word by word
- *            as you scroll, while one photo slowly unveils beside it
+ *   Chapters five pinned full-screen scenes (see components/story/StoryChapters.jsx)
  *   Finale   "Your table is waiting."
  */
 export default function OurStory() {
@@ -21,7 +20,7 @@ export default function OurStory() {
   return (
     <>
       <Opener />
-      <Chapters />
+      <StoryChapters />
       <Finale />
     </>
   )
@@ -100,147 +99,6 @@ function Opener() {
         </motion.div>
       </div>
     </section>
-  )
-}
-
-/* ───────── Chapters ───────── */
-const TONES = ['#FDF9F3', '#FBF2E6', '#FDF9F3', '#FBF2E6', '#FDF9F3']
-
-function Chapters() {
-  const ref = useRef(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] })
-  const [active, setActive] = useState(0)
-  useMotionValueEvent(scrollYProgress, 'change', (v) => setActive(Math.min(STORY.length - 1, Math.max(0, Math.floor(v * STORY.length)))))
-  const railFill = useTransform(scrollYProgress, [0, 1], ['0%', '100%'])
-
-  return (
-    <div ref={ref} className="relative">
-      {/* progress rail (desktop) */}
-      <div className="pointer-events-none sticky top-0 z-20 hidden h-0 lg:block">
-        <div className="absolute top-[50vh] left-[max(1.5rem,calc((100vw-1440px)/2+1.5rem))] -translate-y-1/2">
-          <div className="relative flex flex-col gap-7 pl-5">
-            <div className="absolute top-1 bottom-1 left-0 w-px bg-cocoa/15">
-              <motion.div className="w-px bg-gold" style={{ height: railFill }} />
-            </div>
-            {STORY.map((s, i) => (
-              <span key={s.n} className={`flex items-center gap-3 text-[10px] tracking-[0.24em] uppercase transition-colors duration-500 ${i === active ? 'text-cocoa' : 'text-cocoa/35'}`}>
-                <span className={`font-serif text-sm tracking-normal ${i === active ? 'text-gold' : ''}`}>{s.n}</span>
-                <span className={`transition-all duration-500 ${i === active ? 'opacity-100' : 'opacity-0'}`}>{s.title}</span>
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {STORY.map((s, i) => (
-        <Chapter key={s.n} s={s} i={i} />
-      ))}
-    </div>
-  )
-}
-
-function Chapter({ s, i }) {
-  const ref = useRef(null)
-  const { scrollYProgress: p } = useScroll({ target: ref, offset: ['start start', 'end end'] })
-  const flip = i % 2 === 1
-  const words = s.text.split(' ')
-
-  // photo slats slide in from alternating sides, a gold arch draws behind, then the photo slowly drifts
-  const imgScale = useTransform(p, [0, 1], [1.18, 1])
-  const imgY = useTransform(p, [0, 1], ['5%', '-5%'])
-  const frame = useTransform(p, [0.12, 0.42], [0, 1])
-  const frameO = useTransform(p, [0.1, 0.16], [0, 1])
-  const numY = useTransform(p, [0, 1], ['30%', '-30%'])
-  const titleO = useTransform(p, [0.02, 0.15], [0, 1])
-  const titleY = useTransform(p, [0.02, 0.15], [30, 0])
-  const notesO = useTransform(p, [0.7, 0.82], [0, 1])
-
-  return (
-    <section ref={ref} className="relative h-[190vh]" style={{ background: TONES[i] }} aria-label={`Chapter ${s.n}: ${s.title}`}>
-      <div className="sticky top-0 flex h-screen items-center overflow-hidden pt-16">
-        {/* oversized chapter numeral, drifting */}
-        <motion.span
-          style={{ y: numY }}
-          className={`pointer-events-none absolute top-1/2 -translate-y-1/2 font-serif text-[42vw] leading-none text-transparent [-webkit-text-stroke:1px_rgba(168,121,53,0.22)] lg:text-[28vw] right-[-4vw]`}
-          aria-hidden="true"
-        >
-          {s.n}
-        </motion.span>
-
-        <div className={`container-site relative grid w-full items-center gap-5 sm:gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20 lg:pl-48 ${flip ? 'lg:[&>*:first-child]:order-2' : ''}`}>
-          {/* words */}
-          <div>
-            <motion.div style={{ opacity: titleO, y: titleY }}>
-              <p className="text-[11px] font-medium tracking-[0.36em] text-gold uppercase">
-                Chapter {s.n} · {s.tag}
-              </p>
-              <h2 className="mt-2 font-serif text-[2rem] font-semibold text-espresso sm:mt-3 sm:text-5xl lg:text-6xl">{s.title}</h2>
-            </motion.div>
-            {/* the sentence writes itself as you scroll */}
-            <p className="mt-4 max-w-xl font-serif text-[1.15rem] leading-[1.45] text-espresso sm:mt-6 sm:text-[1.9rem] lg:text-[2.2rem]">
-              {words.map((w, k) => (
-                <Word key={k} p={p} range={[0.12 + (k / words.length) * 0.5, 0.12 + ((k + 1) / words.length) * 0.5]}>
-                  {w}
-                </Word>
-              ))}
-            </p>
-            {s.notes && (
-              <motion.p style={{ opacity: notesO }} className="mt-4 flex sm:mt-6 flex-wrap items-center gap-x-3 gap-y-1 text-[11px] tracking-[0.2em] text-cocoa-70 uppercase">
-                {s.notes.map((n, k) => (
-                  <span key={n} className="flex items-center gap-3">
-                    {k > 0 && <span className="h-1 w-1 rounded-full bg-gold" />}
-                    {n}
-                  </span>
-                ))}
-              </motion.p>
-            )}
-          </div>
-
-          {/* photo */}
-          <div className="relative order-first mx-auto w-[42vw] max-w-[420px] sm:w-[52vw] lg:order-none lg:w-full">
-            {/* gold arch outline, drawn on scroll, offset behind the photo */}
-            <motion.svg style={{ opacity: frameO }} viewBox="0 0 100 125" preserveAspectRatio="none" aria-hidden="true" className={`absolute inset-0 h-full w-full overflow-visible ${flip ? '-translate-x-3 sm:-translate-x-4' : 'translate-x-3 sm:translate-x-4'} translate-y-3 sm:translate-y-4`}>
-              <motion.path d="M0.5 124.5 V50 A49.5 49.5 0 0 1 99.5 50 V124.5 Z" fill="none" stroke="#A87935" strokeWidth="1.2" vectorEffect="non-scaling-stroke" style={{ pathLength: frame }} />
-            </motion.svg>
-            <div className="relative aspect-[4/5] overflow-hidden rounded-t-full rounded-b-[24px] bg-[#F1E4D0] shadow-[0_40px_80px_-45px_rgba(43,18,13,0.6)]">
-              {Array.from({ length: SLATS }, (_, k) => (
-                <Slat key={k} k={k} p={p} scale={imgScale} y={imgY}>
-                  <SmartImage src={s.image} alt={k === 0 ? s.title : ''} art={s.art} label={false} className="h-full w-full" />
-                </Slat>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-const SLATS = 5
-
-/** One vertical strip of the chapter photo; strips slide in from alternate ends, staggered left to right */
-function Slat({ k, p, scale, y, children }) {
-  const start = 0.02 + k * 0.045
-  const slide = useTransform(p, [start, start + 0.2], [k % 2 ? '-102%' : '102%', '0%'])
-  const fade = useTransform(p, [start, start + 0.08], [0, 1])
-  return (
-    <motion.div style={{ y: slide, opacity: fade, left: `${(k * 100) / SLATS}%`, width: `calc(${100 / SLATS}% + 1px)` }} className="absolute inset-y-0 overflow-hidden">
-      <div className="absolute inset-y-0" style={{ width: `${SLATS * 100}%`, left: `-${k * 100}%` }}>
-        <motion.div style={{ scale, y }} className="absolute -inset-y-[8%] inset-x-0">
-          {children}
-        </motion.div>
-      </div>
-    </motion.div>
-  )
-}
-
-function Word({ p, range, children }) {
-  const opacity = useTransform(p, range, [0.14, 1])
-  const y = useTransform(p, range, [6, 0])
-  return (
-    <motion.span style={{ opacity, y }} className="mr-[0.26em] inline-block">
-      {children}
-    </motion.span>
   )
 }
 

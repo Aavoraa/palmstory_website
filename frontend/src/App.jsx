@@ -16,6 +16,8 @@ import { startSmoothScroll, stopSmoothScroll, scrollToTop, lockScroll } from './
 import Home from './pages/Home'
 const Shop = lazy(() => import('./pages/Shop'))
 const Gifting = lazy(() => import('./pages/Gifting'))
+const Offers = lazy(() => import('./pages/Offers'))
+const CorporateGifting = lazy(() => import('./pages/CorporateGifting'))
 const Product = lazy(() => import('./pages/Product'))
 const Cart = lazy(() => import('./pages/Cart'))
 const Wishlist = lazy(() => import('./pages/Wishlist'))
@@ -87,6 +89,8 @@ export default function App() {
           <Route path="/shop" element={<Page><Shop /></Page>} />
           <Route path="/collections/:category" element={<Page><Shop /></Page>} />
           <Route path="/gifting" element={<Page><Gifting /></Page>} />
+          <Route path="/offers" element={<Page><Offers /></Page>} />
+          <Route path="/corporate-gifting" element={<Page><CorporateGifting /></Page>} />
           <Route path="/product/:slug" element={<Page><Product /></Page>} />
           <Route path="/cart" element={<Page><Cart /></Page>} />
           <Route path="/wishlist" element={<Page><Wishlist /></Page>} />

@@ -9,7 +9,7 @@ import PageHero from '../components/ui/PageHero'
 import Ornament from '../components/ui/Ornament'
 import SmartImage from '../components/ui/SmartImage'
 import { useStore } from '../context/StoreContext'
-import { formatPrice, productImage } from '../data/products'
+import { formatPrice, productImage, PACKAGING } from '../data/products'
 import { FREE_SHIPPING_THRESHOLD } from '../data/site'
 import useDocumentTitle from '../hooks/useDocumentTitle'
 import useMedia from '../hooks/useMedia'
@@ -379,7 +379,7 @@ function PrimaryButton({ children, icon: Icon }) {
 }
 
 function Summary({ subtotal, shipping, total, lines }) {
-  const { discount, promo } = useStore()
+  const { discount, promo, changePack } = useStore()
   const desktop = useMedia('(min-width: 1024px)')
   const [open, setOpen] = useState(false)
   const showItems = desktop || open
@@ -421,7 +421,23 @@ function Summary({ subtotal, shipping, total, lines }) {
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="font-serif text-[17px] leading-snug text-espresso sm:text-lg">{l.product.name}</p>
-                    <p className="mt-0.5 text-xs text-cocoa-70 sm:text-[13px]">{l.variant.label} · {l.packaging.name}</p>
+                    <p className="mt-0.5 text-xs text-cocoa-70 sm:text-[13px]">{l.variant.label}</p>
+                    <label className="relative mt-1.5 inline-flex max-w-full items-center">
+                      <span className="sr-only">Packaging for {l.product.name}</span>
+                      <Gift size={13} className="pointer-events-none absolute left-2.5 text-gold" aria-hidden />
+                      <select
+                        value={l.packaging.id}
+                        onChange={(e) => changePack(l.key, e.target.value)}
+                        className="max-w-full cursor-pointer appearance-none truncate rounded-full border border-gold/35 bg-white py-1 pr-7 pl-7 text-[12px] font-medium text-cocoa transition-colors hover:border-gold focus:border-gold focus:ring-2 focus:ring-gold/25 focus:outline-none"
+                      >
+                        {PACKAGING.map((p) => (
+                          <option key={p.id} value={p.id}>
+                            {p.name} · {p.price ? `+${formatPrice(p.price)}` : 'Included'}
+                          </option>
+                        ))}
+                      </select>
+                      <ChevronDown size={13} className="pointer-events-none absolute right-2.5 text-cocoa-70" aria-hidden />
+                    </label>
                   </div>
                   <span className="font-serif text-lg text-espresso">{formatPrice(l.total)}</span>
                 </li>

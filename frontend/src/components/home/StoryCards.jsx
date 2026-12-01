@@ -82,7 +82,7 @@ export default function StoryCards() {
       style={{ height: desktop ? '270vh' : 'auto' }}
       className="relative bg-[linear-gradient(180deg,#FDF9F3_0%,#FBF0E1_45%,#F8E7D2_100%)]"
     >
-      <div className="relative overflow-hidden lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:justify-center lg:pt-[84px]">
+      <div className="relative overflow-hidden lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:justify-center lg:pt-[84px] short:justify-start short:pt-[124px] tiny:pt-[118px]">
         {/* palm skyline + sun glow */}
         <motion.div style={{ y: skyY }} className="pointer-events-none absolute top-0 right-0 hidden h-[340px] w-[52%] md:block lg:top-[60px]">
           <img
@@ -132,7 +132,7 @@ export default function StoryCards() {
                 initial="hide"
                 whileInView="show"
                 viewport={{ once: true }}
-                className="mt-4 font-serif text-[2.4rem] leading-[1.08] font-semibold text-espresso sm:text-5xl lg:text-[3.1rem]"
+                className="mt-4 font-serif text-[2.4rem] leading-[1.08] font-semibold text-espresso sm:text-5xl lg:text-[3.1rem] short:mt-2 short:text-[2.5rem] tiny:text-[2.1rem]"
               >
                 {['From the', 'Palm', 'to Your', 'Plate'].map((w, i) => (
                   <span key={w} className="inline-block overflow-hidden pr-[0.25em] pb-[0.08em] align-bottom">
@@ -151,7 +151,7 @@ export default function StoryCards() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.8, delay: 0.45, ease: EASE }}
-                className="mt-3 max-w-xl text-[15px] leading-relaxed text-espresso/80 sm:text-base"
+                className="mt-3 max-w-xl text-[15px] leading-relaxed text-espresso/80 sm:text-base short:mt-2 short:text-sm tiny:hidden"
               >
                 Every sweet has a beginning. Ours begins with the natural goodness of the palmyra palm and the traditions passed down through generations.
               </motion.p>
@@ -169,10 +169,10 @@ export default function StoryCards() {
         </div>
 
         {/* cards over the maroon band */}
-        <div className="relative mt-10 pb-14 lg:mt-8 lg:pb-10">
+        <div className="relative mt-10 pb-14 lg:mt-8 lg:pb-10 short:mt-5 short:pb-6">
           <motion.div
             style={desktop ? { scaleY: bandScale } : undefined}
-            className="absolute inset-x-0 top-[34%] -bottom-[40vh] origin-bottom bg-[linear-gradient(180deg,#6A1E17,#5D1713_40%,#4A120E)]"
+            className="absolute inset-x-0 top-[34%] -bottom-[40vh] origin-bottom bg-[linear-gradient(180deg,#6A1E17,#5D1713_25%,#4A120E_55%)]"
           >
             <svg viewBox="0 0 1440 120" preserveAspectRatio="none" className="absolute -top-[80px] left-0 h-[81px] w-full" aria-hidden="true">
               <path d="M0 0 C 260 92, 1180 92, 1440 0 V120 H0 Z" fill="#6A1E17" />
@@ -289,7 +289,7 @@ function Card({ s, active = false, tilt = false }) {
           alt={s.title}
           art={s.art}
           label={false}
-          className="aspect-[4/3]"
+          className="aspect-[4/3] short:aspect-[16/9] tiny:aspect-[2/1]"
           imgClassName={`transition-transform duration-[1400ms] ease-[var(--ease-lux)] group-hover:scale-[1.08] ${active ? 'scale-[1.06]' : ''}`}
         />
         <svg viewBox="0 0 300 30" preserveAspectRatio="none" className="absolute -bottom-px left-0 h-6 w-full" aria-hidden="true">
@@ -308,8 +308,8 @@ function Card({ s, active = false, tilt = false }) {
             <Icon width={32} height={32} size={32} strokeWidth={1.2} />
           </motion.span>
         </div>
-        <h3 className="mt-2 font-serif text-[1.35rem] leading-tight font-semibold text-espresso xl:text-[1.5rem]">{s.title}</h3>
-        <p className="mt-2 text-[13px] leading-relaxed text-espresso/80">{s.text}</p>
+        <h3 className="mt-2 font-serif text-[1.35rem] leading-tight font-semibold text-espresso xl:text-[1.5rem] short:mt-1 short:text-[1.2rem]">{s.title}</h3>
+        <p className="mt-2 text-[13px] leading-relaxed text-espresso/80 short:line-clamp-3 short:text-[12.5px] tiny:line-clamp-2">{s.text}</p>
         <p className={`mt-auto border-t pt-3 text-center text-[11px] font-medium tracking-[0.32em] uppercase transition-colors duration-500 ${active ? 'border-gold/60 text-cocoa' : 'border-gold/25 text-espresso'}`}>
           {s.tag}
         </p>

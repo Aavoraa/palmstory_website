@@ -18,3 +18,39 @@ export function whatsappBulkLink(productName) {
   const text = `Hi The Palm Story! I'd like to place a bulk order for ${productName}. Could you share bulk pricing, quantities and delivery details?`
   return `${CONTACT.whatsappHref}?text=${encodeURIComponent(text)}`
 }
+
+/**
+ * Checkout: the whole order as a ready-to-send WhatsApp message to the shop.
+ * There is no payment gateway yet, so orders are placed by sending this message;
+ * the team confirms availability and shares payment details in the chat.
+ */
+export function whatsappCheckoutLink({ id, lines, subtotal, shipping, total, form, addrType, gift, paymentLabel }) {
+  const inr = (n) => `₹${Number(n).toLocaleString('en-IN')}`
+  const items = lines
+    .map((l, i) => {
+      const pack = l.packaging && l.packaging.price ? `, ${l.packaging.name}` : ''
+      return `${i + 1}. ${l.product.name} — ${l.variant.label}${pack} × ${l.qty} = ${inr(l.total)}`
+    })
+    .join('\n')
+  const address = [form.address, form.apartment, form.city, `${form.state} - ${form.pin}`].filter(Boolean).join(', ')
+  const text = [
+    `Hi The Palm Story! I'd like to place this order (${id}):`,
+    '',
+    items,
+    '',
+    `Subtotal: ${inr(subtotal)}`,
+    `Shipping: ${shipping ? inr(shipping) : 'Free'}`,
+    `Total: ${inr(total)}`,
+    `Payment: ${paymentLabel}`,
+    '',
+    `Name: ${form.firstName} ${form.lastName}`.trim(),
+    `Phone: ${form.phone}`,
+    `Email: ${form.email}`,
+    `Deliver to (${addrType}): ${address}`,
+    gift ? `Gift: yes${form.note ? ` — note: "${form.note}"` : ''}` : form.note ? `Note: ${form.note}` : '',
+  ]
+    .filter((line, i, all) => line !== '' || (all[i - 1] !== '' && i > 0))
+    .join('\n')
+    .trim()
+  return `${CONTACT.whatsappHref}?text=${encodeURIComponent(text)}`
+}

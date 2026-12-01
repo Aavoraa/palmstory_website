@@ -14,6 +14,8 @@ import useDocumentTitle from '../hooks/useDocumentTitle'
 import useMedia from '../hooks/useMedia'
 import { EASE } from '../components/ui/Reveal'
 import { scrollToTop } from '../lib/smoothScroll'
+import { whatsappCheckoutLink } from '../lib/orderLinks'
+import { WhatsApp } from '../components/ui/Icons'
 
 const STATES = ['Tamil Nadu', 'Kerala', 'Karnataka', 'Andhra Pradesh', 'Telangana', 'Puducherry', 'Maharashtra', 'Delhi', 'Gujarat', 'West Bengal', 'Other']
 
@@ -23,8 +25,8 @@ const ADDRESS_TYPES = [
 ]
 
 const PAYMENTS = [
-  { id: 'upi', label: 'UPI', note: 'Google Pay, PhonePe, Paytm & more', icon: Smartphone },
-  { id: 'card', label: 'Credit / Debit Card', note: 'Visa, Mastercard, RuPay', icon: CreditCard },
+  { id: 'upi', label: 'UPI', note: 'Google Pay, PhonePe, Paytm & more — we send the UPI details on WhatsApp', icon: Smartphone },
+  { id: 'card', label: 'Credit / Debit Card', note: 'We send a secure payment link on WhatsApp', icon: CreditCard },
   { id: 'cod', label: 'Cash on Delivery', note: 'Available on orders under ₹3,000', icon: Banknote },
 ]
 
@@ -74,9 +76,13 @@ export default function Checkout() {
       setErrors({ payment: 'Cash on delivery is available for orders under ₹3,000' })
       return
     }
-    // NOTE: real payment gateway integration (Razorpay / Stripe etc.) goes here
-    // once credentials and a backend are available.
-    setOrder({ id: `TPS-${Date.now().toString().slice(-6)}`, total, name: form.firstName, payment })
+    // No payment gateway yet: the order is placed by sending it to the shop on WhatsApp.
+    // (A gateway such as Razorpay can replace this once a backend exists.)
+    const id = `TPS-${Date.now().toString().slice(-6)}`
+    const paymentLabel = PAYMENTS.find((p) => p.id === payment)?.label || payment
+    const link = whatsappCheckoutLink({ id, lines: cart, subtotal, shipping, total, form, addrType, gift, paymentLabel })
+    window.open(link, '_blank', 'noopener')
+    setOrder({ id, total, name: form.firstName, payment: paymentLabel, link })
     clearCart()
     scrollToTop({ immediate: false })
   }
@@ -193,15 +199,15 @@ export default function Checkout() {
                   </div>
                   {errors.payment && <p className="mt-3 text-xs text-[#9b3b22]">{errors.payment}</p>}
                   <p className="mt-5 flex items-start gap-2 text-xs leading-relaxed text-cocoa-70">
-                    <Lock size={13} strokeWidth={1.5} className="mt-0.5 shrink-0 text-gold" />
-                    Demo checkout — no payment is taken. A secure payment gateway will be connected once credentials and a backend are set up.
+                    <WhatsApp width={14} height={14} className="mt-0.5 shrink-0 text-gold" />
+                    Your order is sent to us on WhatsApp. We confirm availability and delivery, then share payment details in the chat — nothing is charged here.
                   </p>
 
                   <div className="mt-10 flex flex-col-reverse items-stretch gap-5 sm:flex-row sm:items-center sm:justify-between">
                     <button type="button" onClick={() => go(1)} className="group inline-flex items-center justify-center gap-2.5 font-serif text-lg text-espresso hover:text-cocoa">
                       <ArrowLeft size={18} strokeWidth={1.5} className="transition-transform group-hover:-translate-x-1" /> Back to Delivery
                     </button>
-                    <PrimaryButton icon={Lock}>Place order · {formatPrice(total)}</PrimaryButton>
+                    <PrimaryButton icon={WhatsApp}>Place order on WhatsApp · {formatPrice(total)}</PrimaryButton>
                   </div>
                 </motion.div>
               )}
@@ -473,17 +479,19 @@ function Confirmation({ order }) {
     <section className="paper">
       <div className="container-site flex min-h-[70vh] flex-col items-center justify-center py-20 text-center">
         <motion.div initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: 0.8, ease: EASE }} className="grid h-20 w-20 place-items-center rounded-full bg-cocoa text-ivory ring-8 ring-gold/20">
-          <Check size={32} strokeWidth={1.3} />
+          <WhatsApp width={34} height={34} />
         </motion.div>
         <p className="eyebrow mt-10">Order {order.id}</p>
         <h1 className="display mt-4 text-5xl sm:text-6xl">Thank you, {order.name}.</h1>
         <Ornament className="mx-auto my-6" />
         <p className="max-w-lg font-serif text-xl text-cocoa-70 italic">
-          Your sweets are being prepared by hand. We’ll send a confirmation with tracking details shortly.
+          Your order is ready in WhatsApp — just press <b className="not-italic text-cocoa">Send</b> to place it. We’ll confirm availability, delivery and payment details in the chat.
         </p>
-        <p className="mt-6 text-sm text-cocoa-70">Order total: <b className="text-cocoa">{formatPrice(order.total)}</b> · {order.payment.toUpperCase()}</p>
-        <p className="mt-2 text-xs text-cocoa-70">(Demo order — no payment was processed.)</p>
-        <Link to="/" className="btn btn-primary mt-10">Continue shopping</Link>
+        <p className="mt-6 text-sm text-cocoa-70">Order total: <b className="text-cocoa">{formatPrice(order.total)}</b> · {order.payment}</p>
+        <a href={order.link} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-10 !gap-2">
+          <WhatsApp width={16} height={16} /> Didn’t open? Send order on WhatsApp
+        </a>
+        <Link to="/" className="mt-5 text-[11px] font-semibold tracking-[0.18em] text-cocoa uppercase underline underline-offset-4">Continue shopping</Link>
       </div>
     </section>
   )

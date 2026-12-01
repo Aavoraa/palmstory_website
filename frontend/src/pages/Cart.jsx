@@ -5,9 +5,7 @@ import PageHero from '../components/ui/PageHero'
 import SmartImage from '../components/ui/SmartImage'
 import QuantitySelector from '../components/ui/QuantitySelector'
 import { useStore } from '../context/StoreContext'
-import { PromoField } from '../components/layout/CartDrawer'
 import { formatPrice, productImage } from '../data/products'
-import { FREE_SHIPPING_THRESHOLD } from '../data/site'
 import useDocumentTitle from '../hooks/useDocumentTitle'
 
 export default function Cart() {
@@ -22,7 +20,7 @@ export default function Cart() {
           <div className="py-16 text-center">
             <p className="font-serif text-3xl">Your bag is empty.</p>
             <p className="mt-3 text-cocoa-70">Begin with our signature Karupatti Laddu.</p>
-            <Link to="/shop" className="btn btn-primary mt-8">Explore the collection</Link>
+            <Link to="/" className="btn btn-primary mt-8">Explore the collection</Link>
           </div>
         ) : (
           <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_400px]">
@@ -59,7 +57,7 @@ export default function Cart() {
                   ))}
                 </AnimatePresence>
               </ul>
-              <Link to="/shop" className="link-lux mt-8 inline-block text-[11px] tracking-[0.22em] uppercase">← Continue shopping</Link>
+              <Link to="/" className="link-lux mt-8 inline-block text-[11px] tracking-[0.22em] uppercase">← Continue shopping</Link>
             </div>
 
             <OrderSummary subtotal={subtotal} shipping={shipping} total={total}>
@@ -74,7 +72,6 @@ export default function Cart() {
 
 export function OrderSummary({ subtotal, shipping, total, children, lines }) {
   const { discount, promo } = useStore()
-  const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal)
   return (
     <aside className="h-fit card p-7 lg:sticky lg:top-28">
       <h2 className="font-serif text-2xl">Order Summary</h2>
@@ -100,12 +97,10 @@ export function OrderSummary({ subtotal, shipping, total, children, lines }) {
         <div className="flex justify-between"><dt className="text-cocoa-70">Subtotal</dt><dd>{formatPrice(subtotal)}</dd></div>
         {discount > 0 && <div className="flex justify-between text-gold"><dt>Code {promo}</dt><dd>−{formatPrice(discount)}</dd></div>}
         <div className="flex justify-between"><dt className="text-cocoa-70">Shipping</dt><dd>{shipping === 0 ? 'Complimentary' : formatPrice(shipping)}</dd></div>
-        {remaining > 0 && <p className="text-xs text-gold">Add {formatPrice(remaining)} more for complimentary shipping.</p>}
         <div className="hairline !my-5" />
         <div className="flex items-baseline justify-between"><dt className="text-[11px] tracking-[0.22em] uppercase">Total</dt><dd className="font-serif text-3xl">{formatPrice(total)}</dd></div>
         <p className="text-xs text-cocoa-70">Inclusive of all taxes.</p>
       </dl>
-      <div className="mt-5"><PromoField /></div>
       {children}
     </aside>
   )

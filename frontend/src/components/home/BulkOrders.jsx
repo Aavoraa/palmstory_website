@@ -191,7 +191,7 @@ function Offer({ o, i }) {
         whileInView="show"
         viewport={{ once: true, margin: '-60px' }}
         variants={{ show: { transition: { staggerChildren: 0.08, delayChildren: 0.15 } } }}
-        className="flex flex-1 flex-col p-6 sm:p-7 lg:p-8"
+        className="flex min-w-0 flex-1 flex-col p-6 sm:p-7 lg:p-8"
       >
         <motion.p variants={fade} className="text-[10.5px] font-semibold tracking-[0.24em] text-gold uppercase">{o.kicker}</motion.p>
         <motion.h3 variants={fade} className="mt-2 font-serif text-[1.7rem] leading-tight font-semibold text-espresso sm:text-3xl">{o.title}</motion.h3>
@@ -215,10 +215,10 @@ function Offer({ o, i }) {
             </motion.li>
           ))}
         </ul>
-        <motion.div variants={fade} className="mt-auto pt-6">
+        <motion.div variants={fade} className="mt-auto flex justify-center pt-6">
           <MagneticButton
             to={`/contact?topic=${o.id}`}
-            className="whitespace-nowrap px-5! text-[11px]! tracking-[0.1em]! sm:px-7! sm:tracking-[0.16em]!"
+            className="whitespace-nowrap px-5! text-[11px]! tracking-[0.1em]! sm:px-7! sm:tracking-[0.16em]! xl:px-5! xl:tracking-[0.1em]!"
           >
             {o.cta}
           </MagneticButton>

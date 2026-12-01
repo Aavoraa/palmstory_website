@@ -19,7 +19,7 @@ export default function Wishlist() {
             <Heart size={34} strokeWidth={1} className="mx-auto text-gold" />
             <p className="mt-5 font-serif text-3xl">Nothing saved yet.</p>
             <p className="mt-3 text-cocoa-70">Tap the heart on any creation to keep it here.</p>
-            <Link to="/shop" className="btn btn-primary mt-8">Explore the collection</Link>
+            <Link to="/" className="btn btn-primary mt-8">Explore the collection</Link>
           </div>
         ) : (
           <ul className="grid grid-cols-1 gap-6 min-[480px]:grid-cols-2 lg:grid-cols-3 lg:gap-8 xl:grid-cols-4">

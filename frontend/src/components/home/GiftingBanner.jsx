@@ -56,7 +56,7 @@ export default function GiftingBanner() {
               <span className="block text-[2.6rem] text-espresso sm:text-[3.4rem] xl:text-[3.9rem]">Gift a Little</span>
               {/* standard gold underline directly under "Tradition." */}
               <span className="relative inline-block pb-3 sm:pb-4">
-                <span className="block text-[2.9rem] text-gold sm:text-[3.8rem] xl:text-[4.4rem]">Tradition.</span>
+                <span className="block text-[2.9rem] text-cocoa sm:text-[3.8rem] xl:text-[4.4rem]">Tradition.</span>
                 <GoldUnderline delay={0.5} className="absolute bottom-0 left-0 w-full" />
               </span>
             </motion.h2>

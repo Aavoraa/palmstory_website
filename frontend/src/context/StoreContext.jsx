@@ -107,7 +107,7 @@ export function StoreProvider({ children }) {
     if (PROMO_CODES[c]) { setPromo(c); return true }
     return false
   }, [])
-  const discount = promo ? Math.round(subtotal * PROMO_CODES[promo]) : 0
+  const discount = promo && PROMO_CODES[promo] ? Math.round(subtotal * PROMO_CODES[promo]) : 0
   const shipping = subtotal === 0 || subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE
 
   const value = {

@@ -144,7 +144,7 @@ function Finale() {
 
       <Reveal delay={0.2}>
         <div className="mt-10 flex flex-wrap justify-center gap-3">
-          <MagneticButton to="/shop" icon={ShoppingBag}>Shop the collection</MagneticButton>
+          <MagneticButton to="/" icon={ShoppingBag}>Shop the collection</MagneticButton>
           <MagneticButton to="/gifting" icon={Gift} variant="outline">Explore gifting</MagneticButton>
         </div>
       </Reveal>

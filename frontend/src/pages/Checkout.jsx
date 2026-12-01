@@ -3,14 +3,13 @@ import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
   Lock, Check, Smartphone, CreditCard, Banknote, Truck, House, BriefcaseBusiness, MapPin, Building2, Mail, Phone,
-  Gift, PenLine, ArrowLeft, ArrowRight, Leaf, ShieldCheck, Tag, ChevronDown, IdCard, UserRound, Wallet, Hash,
+  Gift, PenLine, ArrowLeft, ArrowRight, Leaf, ShieldCheck, ChevronDown, IdCard, UserRound, Wallet, Hash,
 } from 'lucide-react'
 import PageHero from '../components/ui/PageHero'
 import Ornament from '../components/ui/Ornament'
 import SmartImage from '../components/ui/SmartImage'
 import { useStore } from '../context/StoreContext'
 import { formatPrice, productImage, PACKAGING } from '../data/products'
-import { FREE_SHIPPING_THRESHOLD } from '../data/site'
 import useDocumentTitle from '../hooks/useDocumentTitle'
 import useMedia from '../hooks/useMedia'
 import { EASE } from '../components/ui/Reveal'
@@ -90,7 +89,7 @@ export default function Checkout() {
         <PageHero title="Checkout" crumbs={[['Checkout']]} />
         <div className="container-site py-20 text-center">
           <p className="font-serif text-3xl">Your bag is empty.</p>
-          <Link to="/shop" className="btn btn-primary mt-8">Explore the collection</Link>
+          <Link to="/" className="btn btn-primary mt-8">Explore the collection</Link>
         </div>
       </>
     )
@@ -383,8 +382,6 @@ function Summary({ subtotal, shipping, total, lines }) {
   const desktop = useMedia('(min-width: 1024px)')
   const [open, setOpen] = useState(false)
   const showItems = desktop || open
-  const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal)
-  const progress = Math.min(1, subtotal / FREE_SHIPPING_THRESHOLD)
   const count = lines.reduce((n, l) => n + l.qty, 0)
 
   return (
@@ -450,20 +447,6 @@ function Summary({ subtotal, shipping, total, lines }) {
           <div className="flex justify-between"><dt>Shipping</dt><dd>{shipping === 0 ? 'Complimentary' : formatPrice(shipping)}</dd></div>
         </dl>
 
-        <div className="mt-4 rounded-xl bg-[#F6EBDA] px-4 py-3.5">
-          <p className="flex items-center gap-3 text-[13px] text-espresso">
-            <Truck size={18} strokeWidth={1.4} className="shrink-0 text-gold" />
-            {remaining > 0 ? (
-              <span>Add <b className="font-semibold">{formatPrice(remaining)}</b> more for <span className="text-gold">complimentary shipping.</span></span>
-            ) : (
-              <span className="text-gold">You’ve unlocked complimentary shipping.</span>
-            )}
-          </p>
-          <div className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-[#E6D6BD]">
-            <motion.div className="h-full rounded-full bg-[linear-gradient(90deg,#8E5F25,#C0904A)]" initial={{ width: 0 }} animate={{ width: `${progress * 100}%` }} transition={{ duration: 1.1, ease: EASE, delay: 0.2 }} />
-          </div>
-        </div>
-
         <div className="mt-6 flex items-end justify-between border-t border-gold/15 pt-5">
           <div>
             <p className="text-xs font-semibold tracking-[0.3em] text-espresso uppercase">Total</p>
@@ -471,8 +454,6 @@ function Summary({ subtotal, shipping, total, lines }) {
           </div>
           <motion.p key={total} initial={{ opacity: 0.4, y: 4 }} animate={{ opacity: 1, y: 0 }} className="font-serif text-[32px] leading-none font-semibold text-espresso sm:text-4xl">{formatPrice(total)}</motion.p>
         </div>
-
-        <Promo />
 
         <ul className="mt-6 grid grid-cols-3 divide-x divide-gold/20 border-t border-gold/15 pt-5 text-center text-[11px] leading-snug text-espresso sm:text-xs">
           <li className="px-1"><Leaf size={22} strokeWidth={1.3} className="mx-auto mb-1.5 text-cocoa" />100%<br />Pure Karupatti</li>
@@ -484,32 +465,6 @@ function Summary({ subtotal, shipping, total, lines }) {
         </AnimatePresence>
       </div>
     </aside>
-  )
-}
-
-function Promo() {
-  const { promo, applyPromo, clearPromo } = useStore()
-  const [code, setCode] = useState('')
-  const [error, setError] = useState('')
-  if (promo)
-    return (
-      <p className="mt-5 flex items-center justify-between rounded-xl border border-gold/40 bg-white px-4 py-3 text-sm text-espresso">
-        <span className="flex items-center gap-2"><Tag size={15} className="text-gold" /> Code <b className="tracking-wider">{promo}</b> applied</span>
-        <button onClick={clearPromo} className="text-[11px] tracking-[0.16em] text-cocoa-70 uppercase underline">Remove</button>
-      </p>
-    )
-  return (
-    <form className="mt-5" onSubmit={(e) => { e.preventDefault(); setError(applyPromo(code) ? '' : 'This code isn’t valid.') }}>
-      <div className="flex gap-2.5">
-        <label className="relative min-w-0 flex-1">
-          <span className="sr-only">Promo code</span>
-          <Tag size={16} strokeWidth={1.4} className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-cocoa-70" />
-          <input value={code} onChange={(e) => { setCode(e.target.value); setError('') }} placeholder="Promo code (e.g. PALM10)" className="co-field pl-11 uppercase placeholder:normal-case" />
-        </label>
-        <button className="h-[46px] shrink-0 rounded-[10px] bg-[linear-gradient(180deg,#B07F3C,#93652A)] px-5 text-sm font-semibold text-white shadow-[0_8px_18px_-10px_rgba(147,101,42,0.9)] transition-transform hover:-translate-y-0.5">Apply</button>
-      </div>
-      {error && <p className="mt-1.5 text-xs text-[#9b3b22]">{error}</p>}
-    </form>
   )
 }
 
@@ -528,7 +483,7 @@ function Confirmation({ order }) {
         </p>
         <p className="mt-6 text-sm text-cocoa-70">Order total: <b className="text-cocoa">{formatPrice(order.total)}</b> · {order.payment.toUpperCase()}</p>
         <p className="mt-2 text-xs text-cocoa-70">(Demo order — no payment was processed.)</p>
-        <Link to="/shop" className="btn btn-primary mt-10">Continue shopping</Link>
+        <Link to="/" className="btn btn-primary mt-10">Continue shopping</Link>
       </div>
     </section>
   )

@@ -19,9 +19,9 @@ const PRESETS = {
   },
 }
 
-// Contact details (email and kitchen address are still placeholders)
+// Contact details (the kitchen address is still a placeholder)
 const DETAILS = [
-  [Mail, 'Email', 'hello@thepalmstory.in'],
+  [Mail, 'Email', CONTACT.email, `mailto:${CONTACT.email}`],
   [Phone, 'Phone / WhatsApp', CONTACT.phone, CONTACT.phoneHref],
   [MapPin, 'Kitchen', 'Tamil Nadu, India'],
   [Clock, 'Hours', 'Mon – Sat · 10am – 7pm IST'],

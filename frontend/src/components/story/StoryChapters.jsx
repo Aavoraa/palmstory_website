@@ -19,7 +19,7 @@ const SCENES = [
     photo: '/images/story/scene-1.webp',
     side: 'right',
     bg: 'linear-gradient(90deg,#FBF1E6 0%,#FAEAD8 50%,#F8E2C6 100%)',
-    cta: { label: 'Shop Karupatti sweets', to: '/collections/sweets', icon: ShoppingBag },
+    cta: { label: 'Shop Karupatti sweets', to: '/', icon: ShoppingBag },
   },
   {
     photo: '/images/story/scene-2.webp',
@@ -32,13 +32,13 @@ const SCENES = [
     photo: '/images/story/scene-3.webp',
     side: 'left',
     bg: 'linear-gradient(90deg,#F7E3C9 0%,#FCEEDC 45%,#FDF3E6 100%)',
-    cta: { label: 'Explore the sweets', to: '/collections/sweets', icon: Sparkles },
+    cta: { label: 'Explore the sweets', to: '/', icon: Sparkles },
   },
   {
     photo: '/images/story/scene-4.webp',
     side: 'right',
     bg: 'linear-gradient(90deg,#FDF3E6 0%,#FDF0DF 55%,#F7E2C7 100%)',
-    cta: { label: 'Shop all creations', to: '/shop', icon: ShoppingBag },
+    cta: { label: 'Shop our creations', to: '/', icon: ShoppingBag },
   },
   {
     photo: '/images/story/scene-5.webp',

@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion, useInView } from 'framer-motion'
-import { ArrowRight } from 'lucide-react'
 import SmartImage from '../ui/SmartImage'
 import { EASE } from '../ui/Reveal'
 import GoldUnderline from '../ui/GoldUnderline'
@@ -17,9 +16,9 @@ import { CATEGORIES, productsIn, productImage, formatPrice, fromPrice } from '..
  * (Earlier layouts: design/backups/Categories-split-layout.jsx and Categories-stage-layout.jsx.)
  */
 const SLIDES = {
-  sweets: { plate: '/images/categories/menu-sweets.jpg', tint: '#F1E2CB', cta: 'Shop Sweets' },
-  cakes: { plate: '/images/products/karupatti-plum-cake.jpg', tint: '#EBDCCB', cta: 'Shop Cakes' },
-  savories: { plate: '/images/categories/menu-savories.jpg', tint: '#F2E6C9', cta: 'Shop Savories' },
+  // trim: word every name in that tab starts with — dropped from the small cards so it isn't repeated
+  sweets: { plate: '/images/categories/menu-sweets.jpg', tint: '#F1E2CB', cta: 'Shop Sweets', trim: /^Karupatti /i },
+  cakes: { plate: '/images/products/karupatti-plum-cake.jpg', tint: '#EBDCCB', cta: 'Shop Cakes', trim: /^Palm Jaggery /i },
 }
 
 const AUTO_MS = 6000
@@ -111,9 +110,6 @@ export default function Categories() {
                 )
               })}
             </div>
-            <Link to="/shop" className="link-lux hidden shrink-0 pb-2 text-[12px] font-semibold tracking-[0.14em] text-gold uppercase sm:inline">
-              Shop all →
-            </Link>
           </div>
         </div>
 
@@ -147,7 +143,7 @@ export default function Categories() {
                     else if (offset.x > 50 || velocity.x > 400) prev()
                   }}
                 >
-                  <Link to={`/collections/${c.slug}`} aria-label={`${s.cta}`} draggable={false} className="group block h-full w-full overflow-hidden rounded-full bg-white p-[3.5%] shadow-[0_24px_50px_-28px_rgba(43,18,13,0.55)]">
+                  <div className="group block h-full w-full overflow-hidden rounded-full bg-white p-[3.5%] shadow-[0_24px_50px_-28px_rgba(43,18,13,0.55)]">
                     <SmartImage
                       src={s.plate}
                       alt={`${c.name} from The Palm Story`}
@@ -156,7 +152,7 @@ export default function Categories() {
                       className="h-full w-full rounded-full"
                       imgClassName="pointer-events-none transition-transform duration-[1400ms] ease-[var(--ease-lux)] group-hover:scale-[1.05]"
                     />
-                  </Link>
+                  </div>
                 </motion.div>
               </AnimatePresence>
             </div>
@@ -169,9 +165,6 @@ export default function Categories() {
               <h3 className="mt-2 font-serif text-[2rem] leading-tight font-semibold text-espresso sm:text-[2.4rem] lg:text-[2.2rem] short:text-[1.9rem]">{c.title}</h3>
               <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-cocoa-70 short:mt-2 short:line-clamp-2">{c.tagline}</p>
               <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 short:mt-4">
-                <Link to={`/collections/${c.slug}`} className="btn btn-primary rounded-full !px-7">
-                  {s.cta} <ArrowRight size={14} />
-                </Link>
                 <span className="text-[13px] text-cocoa-70">{items.length} handmade {items.length === 1 ? 'item' : 'items'}</span>
               </div>
 
@@ -188,7 +181,7 @@ export default function Categories() {
                       <span className="block overflow-hidden rounded-xl bg-peach ring-1 ring-cocoa/5">
                         <SmartImage src={productImage(p)} alt={p.name} art={p.art} position={p.focus} label={false} className="aspect-square lg:aspect-[4/3]" imgClassName="transition-transform duration-700 ease-[var(--ease-lux)] group-hover:scale-[1.05]" />
                       </span>
-                      <span className="mt-3 block line-clamp-2 text-[14px] leading-snug font-medium text-espresso group-hover:text-cocoa">{p.name}</span>
+                      <span className="mt-3 block line-clamp-2 text-[14px] leading-snug font-medium text-espresso group-hover:text-cocoa">{s.trim ? p.name.replace(s.trim, '') : p.name}</span>
                       <span className="mt-1 block text-[13px] text-cocoa-70">from {formatPrice(fromPrice(p))}</span>
                     </Link>
                   </motion.li>

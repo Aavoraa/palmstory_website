@@ -80,7 +80,7 @@ export default function About() {
           ))}
         </div>
         <div className="mt-16 text-center">
-          <Link to="/shop" className="btn btn-primary">Shop the collection <ArrowRight size={14} strokeWidth={1.4} /></Link>
+          <Link to="/" className="btn btn-primary">Shop the collection <ArrowRight size={14} strokeWidth={1.4} /></Link>
         </div>
       </section>
     </>

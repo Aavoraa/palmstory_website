@@ -1,5 +1,5 @@
 import { useEffect, useState, lazy, Suspense } from 'react'
-import { Routes, Route, useLocation } from 'react-router-dom'
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import Header from './components/layout/Header'
 import Footer from './components/layout/Footer'
@@ -14,10 +14,7 @@ import { useStore } from './context/StoreContext'
 import { startSmoothScroll, stopSmoothScroll, scrollToTop, lockScroll } from './lib/smoothScroll'
 
 import Home from './pages/Home'
-const Shop = lazy(() => import('./pages/Shop'))
 const Gifting = lazy(() => import('./pages/Gifting'))
-const Offers = lazy(() => import('./pages/Offers'))
-const CorporateGifting = lazy(() => import('./pages/CorporateGifting'))
 const Product = lazy(() => import('./pages/Product'))
 const Cart = lazy(() => import('./pages/Cart'))
 const Wishlist = lazy(() => import('./pages/Wishlist'))
@@ -86,11 +83,7 @@ export default function App() {
       <AnimatePresence mode="wait">
         <Routes location={location} key={location.pathname}>
           <Route path="/" element={<Page><Home /></Page>} />
-          <Route path="/shop" element={<Page><Shop /></Page>} />
-          <Route path="/collections/:category" element={<Page><Shop /></Page>} />
           <Route path="/gifting" element={<Page><Gifting /></Page>} />
-          <Route path="/offers" element={<Page><Offers /></Page>} />
-          <Route path="/corporate-gifting" element={<Page><CorporateGifting /></Page>} />
           <Route path="/product/:slug" element={<Page><Product /></Page>} />
           <Route path="/cart" element={<Page><Cart /></Page>} />
           <Route path="/wishlist" element={<Page><Wishlist /></Page>} />
@@ -100,6 +93,11 @@ export default function App() {
           <Route path="/contact" element={<Page><Contact /></Page>} />
           <Route path="/account" element={<Page><Account /></Page>} />
           <Route path="/help/:topic" element={<Page><Help /></Page>} />
+          {/* removed pages: send old links and bookmarks home */}
+          <Route path="/shop" element={<Navigate to="/" replace />} />
+          <Route path="/collections/:category" element={<Navigate to="/" replace />} />
+          <Route path="/offers" element={<Navigate to="/" replace />} />
+          <Route path="/corporate-gifting" element={<Navigate to="/" replace />} />
           <Route path="*" element={<Page><NotFound /></Page>} />
         </Routes>
       </AnimatePresence>

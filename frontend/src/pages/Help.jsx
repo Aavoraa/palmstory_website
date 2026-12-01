@@ -9,7 +9,7 @@ const TOPICS = {
     title: 'FAQs',
     items: [
       ['What is Karupatti?', 'Karupatti is traditional palm jaggery, made by slowly boiling the sap of the palmyra palm until it sets.'],
-      ['How long do the sweets stay fresh?', 'Most sweets are best within 15 days, savories within 30 days and cakes within 7 days. Each product page lists storage instructions.'],
+      ['How long do the sweets stay fresh?', 'Most sweets are best within 15 days and cakes within 7 days. Each product page lists storage instructions.'],
       ['Do you ship across India?', 'Yes — we ship to most PIN codes in India. International shipping is coming soon.'],
       ['Can I add a gift message?', 'Yes. Add a gift note at checkout and we’ll handwrite it on a card.'],
     ],
@@ -19,7 +19,7 @@ const TOPICS = {
     items: [
       ['Dispatch', 'Orders are freshly packed and dispatched within 48 hours.'],
       ['Delivery time', '2–3 working days within Tamil Nadu, 3–6 working days elsewhere in India.'],
-      ['Charges', 'Complimentary shipping on orders above ₹999; a flat ₹79 applies otherwise.'],
+      ['Charges', 'Shipping charges are shown in your bag before you pay.'],
     ],
   },
   returns: {

@@ -7,7 +7,7 @@ import { searchProducts, formatPrice, fromPrice, productImage } from '../../data
 import SmartImage from '../ui/SmartImage'
 import { EASE } from '../ui/Reveal'
 
-const SUGGESTIONS = ['Laddu', 'Halwa', 'Karupatti', 'Murukku', 'Gift tin', 'Cake']
+const SUGGESTIONS = ['Laddu', 'Halwa', 'Mysore Pak', 'Kaju', 'Jalebi', 'Cake']
 
 export default function SearchOverlay() {
   const { searchOpen, setSearchOpen } = useStore()
@@ -54,7 +54,7 @@ export default function SearchOverlay() {
               <form
                 onSubmit={(e) => {
                   e.preventDefault()
-                  if (q.trim()) go(`/shop?q=${encodeURIComponent(q.trim())}`)
+                  if (results.length) go(`/product/${results[0].slug}`)
                 }}
                 className="mt-4 flex items-center gap-4 border-b border-cocoa/30 pb-3 focus-within:border-gold"
               >
@@ -63,7 +63,7 @@ export default function SearchOverlay() {
                   ref={input}
                   value={q}
                   onChange={(e) => setQ(e.target.value)}
-                  placeholder="Laddu, halwa, gift tin…"
+                  placeholder="Laddu, halwa, plum cake…"
                   aria-label="Search products"
                   className="w-full bg-transparent font-serif text-3xl text-cocoa placeholder:text-cocoa/30 focus:outline-none sm:text-5xl"
                 />
@@ -99,9 +99,6 @@ export default function SearchOverlay() {
                           </li>
                         ))}
                       </ul>
-                      <button onClick={() => go(`/shop?q=${encodeURIComponent(q)}`)} className="link-lux mt-6 text-[11px] tracking-[0.22em] uppercase">
-                        See all results
-                      </button>
                     </>
                   )}
                 </div>

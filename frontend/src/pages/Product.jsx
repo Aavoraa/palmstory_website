@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
-  Heart, Truck, Leaf, Droplet, Flame, ShieldCheck, ShoppingBag, Zap, MapPin, Clock, ZoomIn, X, Wind, Layers, Sparkles,
+  Heart, Leaf, Droplet, Flame, ShieldCheck, ShoppingBag, Zap, MapPin, Clock, ZoomIn, X, Wind, Layers, Sparkles,
   ChevronLeft, ChevronRight, Check,
 } from 'lucide-react'
 import useMedia from '../hooks/useMedia'
@@ -13,7 +13,7 @@ import ProductCard from '../components/ui/ProductCard'
 import { Reveal } from '../components/ui/Reveal'
 import { useStore } from '../context/StoreContext'
 import { getProduct, getCategory, productImage, formatPrice, PRODUCTS, PACKAGING, SENSORY, getPackaging } from '../data/products'
-import { CRAFT, FREE_SHIPPING_THRESHOLD } from '../data/site'
+import { CRAFT } from '../data/site'
 import useDocumentTitle from '../hooks/useDocumentTitle'
 import NotFound from './NotFound'
 import { EASE } from '../components/ui/Reveal'
@@ -44,7 +44,7 @@ function ProductView({ product }) {
   const { addToCart, toggleWishlist, isWishlisted } = useStore()
   const navigate = useNavigate()
   const [variantId, setVariantId] = useState(product.variants[0].id)
-  const [pack, setPack] = useState(product.gift ? 'premium' : 'basic')
+  const [pack, setPack] = useState('basic')
   const [qty, setQty] = useState(1)
   const [active, setActive] = useState(0)
   const [zoom, setZoom] = useState(false)
@@ -61,7 +61,9 @@ function ProductView({ product }) {
     { src: '/images/brand/craft-2.jpg', art: { kind: 'pot', tone: 'beige' }, label: 'In the making' },
     { src: '/images/products/heritage-sweet-tin.jpg', art: { kind: 'tin', tone: 'beige' }, label: 'Packaging' },
   ]
-  const related = PRODUCTS.filter((p) => p.slug !== product.slug && (p.category === product.category || p.gift)).slice(0, 4)
+  // same category first, then the rest of the menu
+  const others = PRODUCTS.filter((p) => p.slug !== product.slug)
+  const related = [...others.filter((p) => p.category === product.category), ...others.filter((p) => p.category !== product.category)].slice(0, 4)
   const sensory = SENSORY[product.category] || SENSORY.sweets
 
   const go = useCallback((d) => setActive((a) => (a + d + gallery.length) % gallery.length), [gallery.length])
@@ -102,7 +104,7 @@ function ProductView({ product }) {
           <ol className="flex min-w-0 flex-wrap items-center gap-1.5 text-[10.5px] text-cocoa-70">
             <li><Link to="/" className="hover:text-gold">Home</Link></li>
             <li className="text-gold">/</li>
-            <li><Link to={cat.slug === 'gifting' ? '/gifting' : `/collections/${cat.slug}`} className="hover:text-gold">{cat.name}</Link></li>
+            <li>{cat.slug === 'gifting' ? <Link to="/gifting" className="hover:text-gold">{cat.name}</Link> : cat.name}</li>
             <li className="text-gold">/</li>
             <li aria-current="page" className="truncate font-semibold text-espresso">{product.name}</li>
           </ol>
@@ -133,6 +135,16 @@ function ProductView({ product }) {
             </span>
             <h1 className="mt-4 font-serif text-[1.9rem] leading-tight font-semibold text-espresso sm:text-[2.2rem]">{product.name}</h1>
             <p className="mt-3 text-[13.5px] leading-relaxed text-cocoa-70">{product.short}</p>
+            {product.contains && (
+              <ul className="mt-3 grid gap-1.5 text-[13.5px] text-espresso sm:grid-cols-2">
+                {product.contains.map((c) => (
+                  <li key={c} className="flex items-center gap-2">
+                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-gold" aria-hidden="true" />
+                    {c}
+                  </li>
+                ))}
+              </ul>
+            )}
 
             <div className="mt-5 flex flex-col-reverse items-start justify-between gap-3 rounded-md bg-peach p-4 sm:flex-row sm:gap-4">
               <div className="min-w-0">
@@ -158,9 +170,6 @@ function ProductView({ product }) {
                 </div>
                 <p className="mt-1 text-[11px] text-cocoa-70">Inclusive of all taxes · fresh batch dispatched in 48h</p>
               </div>
-              <p className="flex shrink-0 items-center gap-1.5 text-[9.5px] font-semibold tracking-[0.12em] whitespace-nowrap text-gold uppercase sm:text-right">
-                <Truck size={14} /> Free over<br className="hidden sm:inline" /><span className="sm:hidden"> </span>{formatPrice(FREE_SHIPPING_THRESHOLD)}
-              </p>
             </div>
 
             <fieldset className="mt-6">
@@ -314,7 +323,7 @@ function ProductView({ product }) {
                 </>
               )}
               {tab === 'storage' && <p className="max-w-3xl">{STORAGE[product.category]}</p>}
-              {tab === 'shipping' && <p className="max-w-3xl">Freshly packed and dispatched within 48 hours in our keepsake packaging. Complimentary shipping on orders above {formatPrice(FREE_SHIPPING_THRESHOLD)}.</p>}
+              {tab === 'shipping' && <p className="max-w-3xl">Freshly packed and dispatched within 48 hours in our keepsake packaging. Shipping charges are shown in your bag before you pay.</p>}
             </motion.div>
           </AnimatePresence>
         </div>
@@ -350,7 +359,6 @@ function ProductView({ product }) {
       <section className="container-site py-20">
         <div className="flex items-end justify-between gap-4">
           <SectionHeading align="left" eyebrow="Curated pairings" title="Complete Your Heritage Flight" />
-          <Link to="/shop" className="link-lux hidden shrink-0 text-[11px] font-semibold tracking-[0.16em] text-gold uppercase sm:inline">View all →</Link>
         </div>
         <ul className="mt-10 grid grid-cols-1 gap-5 min-[520px]:grid-cols-2 lg:grid-cols-4">
           {related.map((p) => <li key={p.slug}><ProductCard product={p} compact /></li>)}

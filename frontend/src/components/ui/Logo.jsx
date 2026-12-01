@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom'
 /**
  * Brand lockup.
  * Default: the official horizontal logo (mark + "THE PALM STORY") from /images/logo/logo-header.png.
+ * The logo files currently carry a Christmas Santa hat on the arch (originals: design/logo-original-before-santa-hat);
+ * the heights below are slightly taller than before so the logo itself stays the same size with the hat on top.
  * light: mark + typeset wordmark in ivory, for dark backgrounds.
  */
 export default function Logo({ light = false, className = '' }) {
@@ -13,8 +15,8 @@ export default function Logo({ light = false, className = '' }) {
           src="/images/logo/logo-header.png"
           alt="The Palm Story"
           width="593"
-          height="228"
-          className="h-12 w-auto transition-transform duration-700 ease-[var(--ease-lux)] group-hover:scale-[1.03] sm:h-14 lg:h-[62px]"
+          height="246"
+          className="h-[52px] w-auto transition-transform duration-700 ease-[var(--ease-lux)] group-hover:scale-[1.03] sm:h-[60px] lg:h-[67px]"
         />
       </Link>
     )
@@ -24,9 +26,9 @@ export default function Logo({ light = false, className = '' }) {
       <img
         src="/images/logo/mark-light.png"
         alt=""
-        width="44"
-        height="56"
-        className="h-9 w-auto transition-transform sm:h-11 duration-700 ease-[var(--ease-lux)] group-hover:-rotate-3 lg:h-[52px]"
+        width="521"
+        height="654"
+        className="h-[39px] w-auto transition-transform sm:h-12 duration-700 ease-[var(--ease-lux)] group-hover:-rotate-3 lg:h-[57px]"
       />
       <span className="flex flex-col leading-none text-ivory">
         <span className="flex items-center gap-2 font-serif text-[0.62rem] tracking-[0.42em]">

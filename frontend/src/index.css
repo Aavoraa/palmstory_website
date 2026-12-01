@@ -134,6 +134,9 @@ h1, h2, h1 *, h2 * {
 
 /* product page: lift Karu above the sticky buy bar on phones while it is showing */
 .karu-launcher { transition: margin-bottom .35s cubic-bezier(.22,1,.36,1); }
+/* floating WhatsApp button (homepage): steps up out of Karu's way if Karu is dragged to the bottom-left */
+.wa-float { transition: transform .35s cubic-bezier(.22,1,.36,1); }
+body:has(.karu-launcher[data-corner="bl"]) .wa-float { transform: translateY(-104px); }
 @media (max-width: 1023px) {
   body.buybar-on .karu-launcher[data-corner^="b"] { margin-bottom: 76px; }
 }

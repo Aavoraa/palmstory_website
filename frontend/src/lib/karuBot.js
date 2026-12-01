@@ -6,7 +6,7 @@
  * that returns the same shape: { text, mood, products?, chips?, links? }.
  */
 import { PRODUCTS, CATEGORIES, fromPrice, formatPrice } from '../data/products'
-import { FREE_SHIPPING_THRESHOLD, SHIPPING_FEE, CONTACT } from '../data/site'
+import { CONTACT } from '../data/site'
 import { whatsappOrderLink, INSTAGRAM_URL } from './orderLinks'
 
 // the two quickest ways to order — shown as WhatsApp / Instagram buttons in the chat
@@ -51,7 +51,7 @@ export function reply(input) {
   const s = ` ${input.toLowerCase().trim()} `
 
   if (has(s, ' hi ', ' hello', ' hey', 'vanakkam', 'namaste', 'good morning', 'good evening'))
-    return { text: pick(['Vanakkam! How can I sweeten your day?', 'Hello there! Looking for something sweet, savoury or giftable?']), mood: 'wink', chips: MAIN_CHIPS }
+    return { text: pick(['Vanakkam! How can I sweeten your day?', 'Hello there! Looking for something sweet or giftable?']), mood: 'wink', chips: MAIN_CHIPS }
 
   if (has(s, 'thank', 'thanks', 'great', 'awesome', 'love it', 'perfect'))
     return { text: pick(['You’re very welcome! Anything else I can help with?', 'Happy to help — enjoy every bite!']), mood: 'laughing', chips: ['Best sellers', 'Gift ideas'] }
@@ -80,7 +80,7 @@ export function reply(input) {
 
   if (has(s, 'ship', 'deliver', 'delivery', 'courier', 'how long', 'dispatch'))
     return {
-      text: `We pack fresh and dispatch within 48 hours. Delivery takes 2–3 working days in Tamil Nadu and 3–6 days elsewhere in India. Shipping is free above ${formatPrice(FREE_SHIPPING_THRESHOLD)}; otherwise it’s ${formatPrice(SHIPPING_FEE)}. You can check your PIN code on any product page.`,
+      text: `We pack fresh and dispatch within 48 hours. Delivery takes 2–3 working days in Tamil Nadu and 3–6 days elsewhere in India. Shipping charges are shown in your bag before you pay. You can check your PIN code on any product page.`,
       mood: 'happy',
       chips: ['Best sellers', 'Payment options'],
     }
@@ -92,13 +92,13 @@ export function reply(input) {
     return { text: 'You can pay by UPI, credit/debit card, or cash on delivery for orders under ₹3,000.', mood: 'happy', links: [{ label: 'Go to checkout', to: '/checkout' }] }
 
   if (has(s, 'discount', 'coupon', 'promo', 'offer', 'code'))
-    return { text: 'Here’s a little treat: use code PALM10 in your bag for 10% off. Free shipping and heritage packaging kick in above ₹1,499.', mood: 'excited', links: [{ label: 'Special offers', to: '/offers' }, { label: 'Open the shop', to: '/shop' }] }
+    return { text: 'We don’t have any promo codes running right now. Ordering in bulk for an event or your team? Message us on WhatsApp for bulk pricing.', mood: 'happy', links: [{ label: 'Bulk order enquiry', to: '/contact?topic=bulk-sweets' }] }
 
   if (has(s, 'bulk', 'corporate', 'wedding', 'return gift', 'event', 'institution', 'large order'))
     return {
       text: 'We love big celebrations! For corporate gifting, weddings, festivals and events, our team can put together custom tins, notes and bulk pricing.',
       mood: 'excited',
-      links: [{ label: 'Corporate gifting', to: '/corporate-gifting' }, { label: 'Bulk order enquiry', to: '/contact?topic=bulk-sweets' }],
+      links: [{ label: 'Gifting', to: '/gifting' }, { label: 'Bulk order enquiry', to: '/contact?topic=bulk-sweets' }],
     }
 
   // ordering: point straight to WhatsApp / Instagram (the fastest way to a confirmed order)
@@ -111,10 +111,10 @@ export function reply(input) {
     }
 
   if (has(s, 'gift', 'hamper', 'tin', 'box', 'present', 'diwali', 'deepavali', 'pongal', 'festival'))
-    return { text: 'These keepsake gifts are our favourites — each one is packed by hand, and we can add a handwritten note.', mood: 'excited', products: PRODUCTS.filter((p) => p.gift).slice(0, 4), links: [{ label: 'All gifting', to: '/gifting' }] }
+    return { text: 'Any of our sweets can go in a Premium or Custom gift box, and we can add a handwritten note. These make lovely gifts:', mood: 'excited', products: PRODUCTS.filter((p) => ['Bestseller', 'Signature'].includes(p.badge)).slice(0, 4), links: [{ label: 'Gifting', to: '/gifting' }] }
 
   if (has(s, 'store', 'storage', 'shelf', 'fresh', 'how long last', 'expiry'))
-    return { text: 'Sweets are best within 15 days, savories within 30 days and cakes within 7 days. Keep them airtight, in a cool, dry place — cakes in the fridge once opened.', mood: 'thinking' }
+    return { text: 'Sweets are best within 15 days and cakes within 7 days. Keep them airtight, in a cool, dry place — cakes in the fridge once opened.', mood: 'thinking' }
 
   if (has(s, 'allerg', 'nut', 'gluten', 'vegan', 'egg', 'dairy'))
     return { text: 'Each product page lists every ingredient. Our kitchen handles nuts, dairy, gluten and sesame, and our cakes contain eggs. If you have an allergy, please check the ingredients or ask our team.', mood: 'thinking', links: [{ label: 'Contact us', to: '/contact' }] }
@@ -129,23 +129,22 @@ export function reply(input) {
     const found = findProducts(s)
     if (found.length) return { text: 'Here are the prices:', mood: 'happy', products: found }
     const min = Math.min(...PRODUCTS.map(fromPrice))
-    return { text: `Our sweets start from ${formatPrice(min)}, and gift tins from ${formatPrice(Math.min(...PRODUCTS.filter((p) => p.gift).map(fromPrice)))}. Tell me what you fancy and I’ll show you!`, mood: 'thinking', chips: ['Sweets', 'Savories', 'Gift ideas'] }
+    return { text: `Our menu starts from ${formatPrice(min)}. Tell me what you fancy and I’ll show you!`, mood: 'thinking', chips: ['Sweets', 'Cakes', 'Gift ideas'] }
   }
 
   const cat = CATEGORIES.find((c) => has(s, c.slug, c.name.toLowerCase(), c.slug.replace(/s$/, '')))
-  if (cat && cat.slug !== 'gifting')
+  if (cat)
     return {
       text: `Here are some of our ${cat.name.toLowerCase()}:`,
       mood: 'excited',
       products: PRODUCTS.filter((p) => p.category === cat.slug).slice(0, 4),
-      links: [{ label: `All ${cat.name.toLowerCase()}`, to: `/collections/${cat.slug}` }],
     }
 
   const found = findProducts(s)
   if (found.length) return { text: found.length === 1 ? 'Found it! Here you go:' : 'These might be what you’re looking for:', mood: 'excited', products: found }
 
   if (has(s, 'menu', 'products', 'sell', 'what do you have', 'shop', 'catalog'))
-    return { text: 'We make traditional sweets, palm jaggery cakes, heritage savories and keepsake gifts. Which would you like to explore?', mood: 'happy', chips: ['Sweets', 'Cakes', 'Savories', 'Gift ideas'] }
+    return { text: 'We make Karupatti sweets and palm jaggery cakes. Which would you like to explore?', mood: 'happy', chips: ['Sweets', 'Cakes', 'Gift ideas'] }
 
   return {
     text: 'Hmm, I didn’t quite catch that — I’m still a small cube! Try asking about our sweets, gifts, shipping or Karupatti.',

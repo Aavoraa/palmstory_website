@@ -5,22 +5,16 @@
 
 export const NAV = [
   { label: 'Home', to: '/' },
-  { label: 'Shop All', to: '/shop', mega: true },
-  { label: 'Special Offers', to: '/offers', dot: true },
-  { label: 'Corporate Gifting', to: '/corporate-gifting' },
   { label: 'Our Story', to: '/our-story' },
 ]
 
-/** Live offers — shown on /offers. Keep in sync with PROMO_CODES / shipping below. */
-export const WELCOME_CODE = 'PALM10'
-
-export const ANNOUNCEMENT = 'Complimentary heritage tin packaging & express delivery on orders over ₹1,499 · 100% pure Karupatti'
 /** Offers that scroll across the top bar (keep them true — they show on every page) */
 export const ANNOUNCEMENTS = [
-  { text: 'Complimentary heritage tin packaging & express delivery on orders over ₹1,499', to: '/offers' },
-  { text: 'Use code PALM10 for 10% off your order', to: '/offers' },
+  { text: 'Online Orders Only', to: '/' },
+  { text: 'Christmas Bulk Orders Now Open', to: '/contact?topic=bulk-sweets' },
+  { text: 'Pre-Book Your Palm Jaggery Plum Cakes Today!', to: '/product/karupatti-plum-cake' },
   { text: '100% pure Karupatti · no white sugar', to: '/our-story' },
-  { text: 'Corporate gifting — your logo on every box', to: '/corporate-gifting' },
+  { text: 'Corporate gifting — your logo on every box', to: '/contact?topic=bulk-sweets' },
 ]
 /** seconds for the offer bar to scroll one full set — lower is faster */
 export const ANNOUNCEMENT_SPEED = 38
@@ -31,12 +25,21 @@ export const ANNOUNCEMENT_SPEED = 38
  */
 export const HERO_BANNERS = [
   {
+    // Christmas plum cake banner (designed landscape artwork)
+    id: "christmas-plum-cake",
+    image: "/images/banners/hero-christmas-plum-cake.webp",
+    imageSm: "/images/banners/hero-christmas-plum-cake-sm.webp",
+    alt: "Christmas corporate gifting — premium eggless Palm Jaggery Plum Cake. For bulk orders and pre-booking call 90039 81546. Pan India delivery.",
+    to: "/product/karupatti-plum-cake",
+    label: "Order the Palm Jaggery Plum Cake",
+  },
+  {
     id: "best-sellers",
     image: "/images/banners/hero-best-sellers.webp",
     imageSm: "/images/banners/hero-best-sellers-sm.webp",
     alt: "The Palm Story — Our best selling sweets. Traditional, natural, wholesome.",
-    to: "/shop?sort=featured",
-    label: "Shop best sellers",
+    to: "/product/karupatti-mysore-pak",
+    label: "Shop our best seller",
   },
   {
     id: "bulk-orders",
@@ -127,7 +130,7 @@ export const CONTACT = {
   phone: '+91 90039 81546',
   phoneHref: 'tel:+919003981546',
   whatsappHref: 'https://wa.me/919003981546',
-  email: 'hello@thepalmstory.in', // placeholder — replace with the real inbox
+  email: 'cara@thepalmstory.com',
 }
 
 export const SOCIAL = [
@@ -138,5 +141,5 @@ export const SOCIAL = [
 
 export const FREE_SHIPPING_THRESHOLD = 1499
 export const SHIPPING_FEE = 80
-/** Demo promo codes — replace with server-side validation when a backend exists. */
-export const PROMO_CODES = { PALM10: 0.1 }
+/** Promo codes (code → discount, e.g. { PALM10: 0.1 }). None are running; the promo box is removed from bag, cart and checkout. */
+export const PROMO_CODES = {}

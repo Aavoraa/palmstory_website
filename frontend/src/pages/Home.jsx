@@ -7,6 +7,7 @@ import GiftingBanner from '../components/home/GiftingBanner'
 import AboutSection from '../components/home/AboutSection'
 import BulkOrders from '../components/home/BulkOrders'
 import useDocumentTitle from '../hooks/useDocumentTitle'
+import WhatsAppFloat from '../components/ui/WhatsAppFloat'
 
 export default function Home() {
   useDocumentTitle(null)
@@ -22,6 +23,7 @@ export default function Home() {
       <GiftingBanner />
       <AboutSection />
       <BulkOrders />
+      <WhatsAppFloat />
     </>
   )
 }

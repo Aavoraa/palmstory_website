@@ -25,7 +25,7 @@ export default function Cart() {
             <Link to="/shop" className="btn btn-primary mt-8">Explore the collection</Link>
           </div>
         ) : (
-          <div className="grid gap-12 lg:grid-cols-[1fr_400px]">
+          <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_400px]">
             <div>
               <div className="hidden grid-cols-[1fr_140px_120px_32px] gap-6 border-b border-gold/40 pb-3 text-[10px] tracking-[0.22em] text-cocoa-70 uppercase md:grid">
                 <span>Product</span><span>Quantity</span><span className="text-right">Total</span><span />

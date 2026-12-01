@@ -6,16 +6,25 @@
  * that returns the same shape: { text, mood, products?, chips?, links? }.
  */
 import { PRODUCTS, CATEGORIES, fromPrice, formatPrice } from '../data/products'
-import { FREE_SHIPPING_THRESHOLD, SHIPPING_FEE } from '../data/site'
+import { FREE_SHIPPING_THRESHOLD, SHIPPING_FEE, CONTACT } from '../data/site'
+import { whatsappOrderLink, INSTAGRAM_URL } from './orderLinks'
+
+// the two quickest ways to order — shown as WhatsApp / Instagram buttons in the chat
+const ORDER_LINKS = (product) => [
+  { label: 'Order on WhatsApp', href: whatsappOrderLink(product), kind: 'whatsapp' },
+  { label: 'DM on Instagram', href: INSTAGRAM_URL, kind: 'instagram' },
+]
 
 export const MOODS = ['happy', 'surprised', 'wink', 'thinking', 'excited', 'laughing']
 
 const has = (s, ...words) => words.some((w) => s.includes(w))
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)]
-const MAIN_CHIPS = ['Best sellers', 'Gift ideas', 'What is Karupatti?', 'Shipping', 'Bulk orders']
+const MAIN_CHIPS = ['Best sellers', 'How do I order?', 'Gift ideas', 'What is Karupatti?', 'Shipping', 'Bulk orders']
 
 function findProducts(s) {
-  const words = s.split(/[^a-z]+/).filter((w) => w.length > 2)
+  // ignore filler words so "how do I order the halwa?" matches halwa, not every "The …" product
+  const STOP = new Set(['the', 'and', 'how', 'can', 'you', 'for', 'want', 'order', 'buy', 'some', 'like', 'get', 'with', 'please', 'need', 'any', 'what', 'have', 'your', 'our', 'this', 'that'])
+  const words = s.split(/[^a-z]+/).filter((w) => w.length > 2 && !STOP.has(w))
   const scored = PRODUCTS.map((p) => {
     // whole-word matching ('pak' must not match 'pakoda'); longer words may match a prefix ('laddus'→'laddu')
     const split = (t) => t.toLowerCase().split(/[^a-z]+/).filter(Boolean)
@@ -83,13 +92,22 @@ export function reply(input) {
     return { text: 'You can pay by UPI, credit/debit card, or cash on delivery for orders under ₹3,000.', mood: 'happy', links: [{ label: 'Go to checkout', to: '/checkout' }] }
 
   if (has(s, 'discount', 'coupon', 'promo', 'offer', 'code'))
-    return { text: 'Here’s a little treat: use code PALM10 in your bag for 10% off.', mood: 'excited', links: [{ label: 'Open the shop', to: '/shop' }] }
+    return { text: 'Here’s a little treat: use code PALM10 in your bag for 10% off. Free shipping and heritage packaging kick in above ₹1,499.', mood: 'excited', links: [{ label: 'Special offers', to: '/offers' }, { label: 'Open the shop', to: '/shop' }] }
 
   if (has(s, 'bulk', 'corporate', 'wedding', 'return gift', 'event', 'institution', 'large order'))
     return {
       text: 'We love big celebrations! For corporate gifting, weddings, festivals and events, our team can put together custom tins, notes and bulk pricing.',
       mood: 'excited',
-      links: [{ label: 'Bulk order enquiry', to: '/contact' }, { label: 'See gift sets', to: '/gifting' }],
+      links: [{ label: 'Corporate gifting', to: '/corporate-gifting' }, { label: 'Bulk order enquiry', to: '/contact?topic=bulk-sweets' }],
+    }
+
+  // ordering: point straight to WhatsApp / Instagram (the fastest way to a confirmed order)
+  if (has(s, 'whatsapp', 'instagram', 'insta', ' dm', ' order', ' buy', 'purchase', 'how do i', 'book'))
+    return {
+      text: `The quickest way to order is on WhatsApp or Instagram — send us what you'd like and we'll confirm sizes, price and delivery right away. You can also add sweets to your bag and check out here.`,
+      mood: 'excited',
+      links: ORDER_LINKS(findProducts(s)[0]?.name),
+      chips: ['Best sellers', 'Shipping'],
     }
 
   if (has(s, 'gift', 'hamper', 'tin', 'box', 'present', 'diwali', 'deepavali', 'pongal', 'festival'))
@@ -102,7 +120,7 @@ export function reply(input) {
     return { text: 'Each product page lists every ingredient. Our kitchen handles nuts, dairy, gluten and sesame, and our cakes contain eggs. If you have an allergy, please check the ingredients or ask our team.', mood: 'thinking', links: [{ label: 'Contact us', to: '/contact' }] }
 
   if (has(s, 'contact', 'human', 'call', 'phone', 'email', 'talk to', 'support'))
-    return { text: 'Our team is happy to help, Monday to Saturday, 10am–7pm.', mood: 'happy', links: [{ label: 'Contact page', to: '/contact' }] }
+    return { text: `Our team is happy to help, Monday to Saturday, 10am–7pm. Call or WhatsApp us on ${CONTACT.phone}.`, mood: 'happy', links: [...ORDER_LINKS(), { label: 'Contact page', to: '/contact' }] }
 
   if (has(s, 'best', 'popular', 'recommend', 'suggest', 'favourite', 'favorite', 'bestseller', 'what should'))
     return { text: 'Here are the ones everyone keeps coming back for:', mood: 'excited', products: PRODUCTS.filter((p) => ['Bestseller', 'Signature'].includes(p.badge)).slice(0, 4), chips: ['Gift ideas', 'Shipping'] }

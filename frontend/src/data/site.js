@@ -5,15 +5,25 @@
 
 export const NAV = [
   { label: 'Home', to: '/' },
-  { label: 'Shop', to: '/shop', mega: true },
-  { label: 'Sweets', to: '/collections/sweets' },
-  { label: 'Cakes', to: '/collections/cakes' },
-  { label: 'Savories', to: '/collections/savories' },
-  { label: 'Gifting', to: '/gifting' },
+  { label: 'Shop All', to: '/shop', mega: true },
+  { label: 'Special Offers', to: '/offers', dot: true },
+  { label: 'Corporate Gifting', to: '/corporate-gifting' },
   { label: 'Our Story', to: '/our-story' },
 ]
 
+/** Live offers — shown on /offers. Keep in sync with PROMO_CODES / shipping below. */
+export const WELCOME_CODE = 'PALM10'
+
 export const ANNOUNCEMENT = 'Complimentary heritage tin packaging & express delivery on orders over ₹1,499 · 100% pure Karupatti'
+/** Offers that scroll across the top bar (keep them true — they show on every page) */
+export const ANNOUNCEMENTS = [
+  { text: 'Complimentary heritage tin packaging & express delivery on orders over ₹1,499', to: '/offers' },
+  { text: 'Use code PALM10 for 10% off your order', to: '/offers' },
+  { text: '100% pure Karupatti · no white sugar', to: '/our-story' },
+  { text: 'Corporate gifting — your logo on every box', to: '/corporate-gifting' },
+]
+/** seconds for the offer bar to scroll one full set — lower is faster */
+export const ANNOUNCEMENT_SPEED = 38
 
 /**
  * Home hero banners (text is part of the artwork). Each slide links to its CTA.
@@ -93,7 +103,7 @@ export const STORY = [
   },
   {
     n: "05",
-    notes: ["Packed by hand","Keepsake packaging","Ready to gift"],
+    notes: ["Premium packing","Heritage sweets","Gifting ready"],
     title: "The Sweet Story",
     kicker: "From our hands to yours",
     text: "Finished sweets are packed with care, carrying the richness of our heritage to your celebrations, homes and special moments.",
@@ -111,6 +121,14 @@ export const CRAFT = [
 ]
 
 export const BRAND_VIDEO = { src: '/videos/brand-intro.mp4' }
+
+/** Customer contact number (calls and WhatsApp) — change it here and it updates everywhere */
+export const CONTACT = {
+  phone: '+91 90039 81546',
+  phoneHref: 'tel:+919003981546',
+  whatsappHref: 'https://wa.me/919003981546',
+  email: 'hello@thepalmstory.in', // placeholder — replace with the real inbox
+}
 
 export const SOCIAL = [
   { label: 'Instagram', href: 'https://www.instagram.com/_thepalmstory_/', icon: 'instagram' },

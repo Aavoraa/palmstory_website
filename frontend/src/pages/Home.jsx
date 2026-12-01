@@ -1,5 +1,6 @@
 import Hero from '../components/home/Hero'
 import Categories from '../components/home/Categories'
+import CollectionPortal from '../components/home/CollectionPortal'
 import FeaturedCarousel from '../components/home/FeaturedCarousel'
 import StoryCards from '../components/home/StoryCards'
 import GiftingBanner from '../components/home/GiftingBanner'
@@ -14,7 +15,9 @@ export default function Home() {
       <h1 className="sr-only">The Palm Story — Traditional South Indian Karupatti Sweets</h1>
       <Hero />
       <StoryCards />
-      <Categories />
+      <CollectionPortal>
+        <Categories />
+      </CollectionPortal>
       <FeaturedCarousel />
       <GiftingBanner />
       <AboutSection />

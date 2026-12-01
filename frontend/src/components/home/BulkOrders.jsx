@@ -22,8 +22,9 @@ const OFFERS = [
     text: 'Halwa, laddu, Mysore pak, murukku and mixture — made fresh for your occasion and packed in basic, premium or custom boxes.',
     points: ['Mix sweets and savories in one order', 'Custom boxes, notes and branding', 'Return gifts from 25 boxes'],
     cta: 'Sweets & Savories Bulk Order',
-    tag: 'Sweets + Savories',
-    images: ['/images/categories/sweets.jpg', '/images/categories/savories.jpg'],
+    tag: null, // the photo already labels both plates
+    images: ['/images/bulk/sweets-savories.jpg'],
+    focus: '50% 62%', // keep both plates in view when the frame is wide and short
   },
   {
     id: 'bulk-karupatti',
@@ -33,7 +34,8 @@ const OFFERS = [
     points: ['Blocks and powdered Karupatti', 'Packs from 5 kg to 100 kg', 'Regular supply for businesses'],
     cta: 'Karupatti Bulk Order',
     tag: 'Palm jaggery',
-    images: ['/images/journey/step-2.jpg'],
+    images: ['/images/bulk/karupatti.jpg'],
+    focus: '50% 58%',
   },
 ]
 
@@ -164,21 +166,23 @@ function Offer({ o, i }) {
               key={src}
               className={`relative h-full overflow-hidden transition-[flex-grow] duration-700 ease-[var(--ease-lux)] ${split ? (k === 0 ? 'flex-[1.15] group-hover:flex-[1.45]' : 'flex-1') : 'flex-1'}`}
             >
-              <img src={src} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+              <img src={src} alt="" loading="lazy" style={{ objectPosition: o.focus }} className="absolute inset-0 h-full w-full object-cover" />
               {k === 1 && <span className="absolute inset-y-0 left-0 w-[2px] bg-gold/80" />}
             </div>
           ))}
         </motion.div>
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_45%,rgba(43,18,13,0.5))]" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(43,18,13,0.18),transparent_30%)]" />
+        {o.tag && (
         <motion.span
           initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.5, ease: EASE }}
-          className="absolute bottom-4 left-4 rounded-full bg-ivory/90 px-3 py-1 text-[10px] font-semibold tracking-[0.2em] text-cocoa uppercase backdrop-blur"
+          className="absolute top-4 left-4 rounded-full bg-ivory/90 px-3 py-1 text-[10px] font-semibold tracking-[0.2em] text-cocoa uppercase backdrop-blur"
         >
           {o.tag}
         </motion.span>
+        )}
       </motion.div>
 
       {/* words */}

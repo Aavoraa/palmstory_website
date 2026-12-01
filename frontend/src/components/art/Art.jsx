@@ -431,7 +431,7 @@ const SCENES = {
         <ellipse cx="200" cy="206" rx="84" ry="20" fill="none" stroke="#C99A55" strokeWidth="0.8" opacity="0.8" />
         {/* emblem */}
         <image href={dark ? '/images/logo/mark.png' : '/images/logo/mark-light.png'} x="174" y="252" width="52" height="66" preserveAspectRatio="xMidYMid meet" />
-        <text x="200" y="334" textAnchor="middle" fontFamily="Cormorant Garamond, serif" fontSize="11" letterSpacing="3" fill="#C99A55">
+        <text x="200" y="334" textAnchor="middle" fontFamily="Playfair Display, Georgia, serif" fontSize="11" letterSpacing="3" fill="#C99A55">
           THE PALM STORY
         </text>
         {/* laddus beside the tin */}

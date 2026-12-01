@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+/* desktop screens with little height (small laptops, zoomed browsers): pinned scenes compact themselves */
+@custom-variant short (@media (min-width: 1024px) and (max-height: 800px));
+@custom-variant tiny (@media (min-width: 1024px) and (max-height: 680px));
+/* phones held sideways: wide but very short — pinned scenes switch to a compact side-by-side layout */
+@custom-variant land (@media (max-width: 1023px) and (orientation: landscape) and (max-height: 520px));
+
 /* ───────── THE PALM STORY · design tokens ───────── */
 @theme {
   --color-ivory: #F7F3EA;      /* warm ivory – page background */
@@ -13,7 +19,7 @@
   --color-cocoa-70: #6F4A3F;   /* body text on ivory */
 
   --font-serif: "Playfair Display", Georgia, serif;
-  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
   --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
   --container-site: 1440px;
@@ -113,6 +119,27 @@ header, #main > * { transition: opacity 0.9s cubic-bezier(0.22,1,0.36,1) 0.35s, 
 html[data-intro="playing"] header { opacity: 0; transform: translateY(-14px); }
 html[data-intro="playing"] #main > * { opacity: 0; transform: scale(0.985); }
 
+/* Main headings (h1, h2) all share one look: Playfair Display, semibold, upright.
+   Unlayered on purpose so it wins over utility classes like `italic` or `font-medium`
+   on words inside a heading. Colour accents on single words are kept. */
+h1, h2, h1 *, h2 * {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-style: normal;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+/* product page: lift Karu above the sticky buy bar on phones while it is showing */
+.karu-launcher { transition: margin-bottom .35s cubic-bezier(.22,1,.36,1); }
+@media (max-width: 1023px) {
+  body.buybar-on .karu-launcher[data-corner^="b"] { margin-bottom: 76px; }
+}
+
+/* top offer bar — continuous scroll, pauses on hover/focus */
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.ticker-track { animation: ticker var(--ticker-dur, 38s) linear infinite; }
+.ticker:hover .ticker-track, .ticker:focus-within .ticker-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } }

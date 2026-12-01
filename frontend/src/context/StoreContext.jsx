@@ -59,6 +59,17 @@ export function StoreProvider({ children }) {
   const updateQty = useCallback((key, qty) => {
     setCart((c) => (qty <= 0 ? c.filter((i) => i.key !== key) : c.map((i) => (i.key === key ? { ...i, qty } : i))))
   }, [])
+  // swap a line's packaging; if the same sweet/size already exists in that box, merge the quantities
+  const changePack = useCallback((key, pack) => {
+    setCart((c) => {
+      const line = c.find((i) => i.key === key)
+      if (!line || line.pack === pack) return c
+      const newKey = `${line.slug}|${line.variantId}|${pack}`
+      const existing = c.find((i) => i.key === newKey)
+      if (existing) return c.filter((i) => i.key !== key).map((i) => (i.key === newKey ? { ...i, qty: i.qty + line.qty } : i))
+      return c.map((i) => (i.key === key ? { ...i, key: newKey, pack } : i))
+    })
+  }, [])
   const removeFromCart = useCallback((key) => setCart((c) => c.filter((i) => i.key !== key)), [])
   const clearCart = useCallback(() => { setCart([]); setPromo(null) }, [])
 
@@ -101,7 +112,7 @@ export function StoreProvider({ children }) {
 
   const value = {
     cart: lines, count, subtotal, shipping, discount, promo, applyPromo, clearPromo: () => setPromo(null), total: subtotal - discount + shipping,
-    addToCart, updateQty, removeFromCart, clearCart,
+    addToCart, updateQty, changePack, removeFromCart, clearCart,
     wishlist, toggleWishlist, isWishlisted: (s) => wishlist.includes(s),
     cartOpen, setCartOpen, searchOpen, setSearchOpen,
     toast, setToast, notify,

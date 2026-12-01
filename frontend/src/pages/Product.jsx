@@ -1,9 +1,11 @@
-import { useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
   Heart, Truck, Leaf, Droplet, Flame, ShieldCheck, ShoppingBag, Zap, MapPin, Clock, ZoomIn, X, Wind, Layers, Sparkles,
+  ChevronLeft, ChevronRight, Check,
 } from 'lucide-react'
+import useMedia from '../hooks/useMedia'
 import SmartImage from '../components/ui/SmartImage'
 import QuantitySelector from '../components/ui/QuantitySelector'
 import SectionHeading from '../components/ui/SectionHeading'
@@ -62,7 +64,36 @@ function ProductView({ product }) {
   const related = PRODUCTS.filter((p) => p.slug !== product.slug && (p.category === product.category || p.gift)).slice(0, 4)
   const sensory = SENSORY[product.category] || SENSORY.sweets
 
-  const add = (open = true) => addToCart(product.slug, variantId, qty, { open, pack })
+  const go = useCallback((d) => setActive((a) => (a + d + gallery.length) % gallery.length), [gallery.length])
+  const closeZoom = useCallback(() => setZoom(false), [])
+
+  // "Added ✓" feedback on the button for a moment after adding
+  const [added, setAdded] = useState(false)
+  const addedTimer = useRef()
+  useEffect(() => () => clearTimeout(addedTimer.current), [])
+  const add = (open = true) => {
+    addToCart(product.slug, variantId, qty, { open, pack })
+    setAdded(true)
+    clearTimeout(addedTimer.current)
+    addedTimer.current = setTimeout(() => setAdded(false), 1800)
+  }
+
+  // phones/tablets: a slim buy bar slides up once the main Add-to-bag row scrolls out of view
+  const ctaRef = useRef(null)
+  const [showBar, setShowBar] = useState(false)
+  useEffect(() => {
+    const el = ctaRef.current
+    if (!el) return
+    const io = new IntersectionObserver(([e]) => setShowBar(!e.isIntersecting && e.boundingClientRect.top < 0), { threshold: 0 })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+  const wide = useMedia('(min-width: 1024px)')
+  const barOn = showBar && !wide
+  useEffect(() => {
+    document.body.classList.toggle('buybar-on', barOn)
+    return () => document.body.classList.remove('buybar-on')
+  }, [barOn])
 
   return (
     <>
@@ -80,36 +111,13 @@ function ProductView({ product }) {
       </div>
 
       <section className="bg-peach/60">
-        <div className="container-site grid gap-8 py-8 lg:grid-cols-[1.25fr_1fr] lg:gap-12 lg:py-12">
+        <div className="container-site grid grid-cols-[minmax(0,1fr)] gap-8 py-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-12 lg:py-12">
           {/* gallery */}
           <div className="lg:sticky lg:top-24 lg:self-start">
-            <div className="card relative overflow-hidden p-2">
-              <AnimatePresence mode="wait">
-                <motion.div key={active} initial={{ opacity: 0, scale: 1.03 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.5, ease: EASE }}>
-                  <SmartImage src={gallery[active].src} alt={product.name} art={gallery[active].art} position={gallery[active].focus} className="aspect-[4/3] rounded" eager />
-                </motion.div>
-              </AnimatePresence>
-              {product.badge && (
-                <div className="absolute top-5 left-5 flex flex-col items-start gap-1">
-                  <span className="chip bg-espresso text-ivory">{product.badge}</span>
-                  <span className="chip bg-ivory/90 text-espresso">{product.kicker}</span>
-                </div>
-              )}
-              <button onClick={() => setZoom(true)} aria-label="Enlarge image" className="absolute right-5 bottom-5 grid h-9 w-9 place-items-center rounded-md bg-white/90 text-espresso shadow hover:bg-cocoa hover:text-ivory">
-                <ZoomIn size={16} />
-              </button>
-            </div>
-            <div className="mt-3 grid grid-cols-4 gap-3">
-              {gallery.map((g, i) => (
-                <button key={i} onClick={() => setActive(i)} aria-label={`Show ${g.label}`} aria-pressed={active === i} className="text-left">
-                  <SmartImage src={g.src} alt="" art={g.art} position={g.focus} label={false} className={`aspect-[4/5] rounded transition-all ${active === i ? 'ring-2 ring-cocoa' : 'opacity-70 ring-1 ring-beige hover:opacity-100'}`} />
-                  <span className="mt-1 block text-[9.5px] tracking-wide text-cocoa-70">{g.label}</span>
-                </button>
-              ))}
-            </div>
+            <Gallery product={product} gallery={gallery} active={active} go={go} onZoom={() => setZoom(true)} />
             <ul className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4">
               {FEATURES.map(([Icon, t, d]) => (
-                <li key={t} className="flex flex-col items-center gap-1 rounded-md border border-gold/25 bg-white px-2 py-3 text-center">
+                <li key={t} className="flex flex-col items-center gap-1 rounded-md border border-gold/25 bg-white px-2 py-3 text-center transition-all duration-300 hover:-translate-y-0.5 hover:border-gold/60 hover:shadow-md">
                   <Icon size={16} strokeWidth={1.5} className="text-gold" />
                   <span className="text-[9.5px] font-semibold tracking-[0.1em] text-espresso uppercase">{t}</span>
                   <span className="text-[10px] text-cocoa-70">{d}</span>
@@ -126,13 +134,32 @@ function ProductView({ product }) {
             <h1 className="mt-4 font-serif text-[1.9rem] leading-tight font-semibold text-espresso sm:text-[2.2rem]">{product.name}</h1>
             <p className="mt-3 text-[13.5px] leading-relaxed text-cocoa-70">{product.short}</p>
 
-            <div className="mt-5 flex items-start justify-between gap-4 rounded-md bg-peach p-4">
-              <div>
-                <p className="font-serif text-3xl font-semibold text-espresso">{formatPrice(unit * qty)}</p>
+            <div className="mt-5 flex flex-col-reverse items-start justify-between gap-3 rounded-md bg-peach p-4 sm:flex-row sm:gap-4">
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-baseline gap-x-2.5">
+                  <AnimatePresence mode="popLayout" initial={false}>
+                    <motion.p
+                      key={unit * qty}
+                      initial={{ y: 14, opacity: 0 }}
+                      animate={{ y: 0, opacity: 1 }}
+                      exit={{ y: -14, opacity: 0 }}
+                      transition={{ duration: 0.3, ease: EASE }}
+                      className="font-serif text-3xl font-semibold text-espresso tabular-nums"
+                      aria-live="polite"
+                    >
+                      {formatPrice(unit * qty)}
+                    </motion.p>
+                  </AnimatePresence>
+                  {(qty > 1 || packaging.price > 0) && (
+                    <span className="text-[11.5px] text-cocoa-70">
+                      {formatPrice(variant.price)}{packaging.price > 0 && ` + ${formatPrice(packaging.price)} box`}{qty > 1 && ` × ${qty}`}
+                    </span>
+                  )}
+                </div>
                 <p className="mt-1 text-[11px] text-cocoa-70">Inclusive of all taxes · fresh batch dispatched in 48h</p>
               </div>
-              <p className="flex items-center gap-1.5 text-right text-[9.5px] font-semibold tracking-[0.12em] text-gold uppercase">
-                <Truck size={14} /> Free over<br />{formatPrice(FREE_SHIPPING_THRESHOLD)}
+              <p className="flex shrink-0 items-center gap-1.5 text-[9.5px] font-semibold tracking-[0.12em] whitespace-nowrap text-gold uppercase sm:text-right">
+                <Truck size={14} /> Free over<br className="hidden sm:inline" /><span className="sm:hidden"> </span>{formatPrice(FREE_SHIPPING_THRESHOLD)}
               </p>
             </div>
 
@@ -141,19 +168,26 @@ function ProductView({ product }) {
                 {product.variants.length > 1 ? 'Select net quantity' : 'Format'}
               </legend>
               <div className={`mt-3 grid gap-2 ${product.variants.length > 2 ? 'grid-cols-3' : product.variants.length === 2 ? 'grid-cols-2' : 'grid-cols-1'}`}>
-                {product.variants.map((v) => (
-                  <button
-                    key={v.id}
-                    type="button"
-                    aria-pressed={v.id === variantId}
-                    onClick={() => setVariantId(v.id)}
-                    className={`rounded-[4px] border px-3 py-2.5 text-left transition-colors ${v.id === variantId ? 'border-cocoa bg-cocoa text-ivory' : 'border-beige bg-white hover:border-cocoa/50'}`}
-                  >
-                    <span className="block font-serif text-base font-semibold">{v.label}</span>
-                    {v.note && <span className={`block text-[10.5px] ${v.id === variantId ? 'text-beige' : 'text-cocoa-70'}`}>{v.note}</span>}
-                    <span className={`block text-[11px] font-semibold ${v.id === variantId ? 'text-gold-soft' : 'text-gold'}`}>{formatPrice(v.price)}</span>
-                  </button>
-                ))}
+                {product.variants.map((v) => {
+                  const on = v.id === variantId
+                  return (
+                    <motion.button
+                      key={v.id}
+                      type="button"
+                      aria-pressed={on}
+                      onClick={() => setVariantId(v.id)}
+                      whileTap={{ scale: 0.97 }}
+                      className={`relative overflow-hidden rounded-md border px-2.5 py-2.5 text-left transition-[border-color,box-shadow,translate] duration-300 sm:px-3 ${on ? 'border-cocoa text-ivory shadow-[0_10px_24px_-14px_rgba(93,23,19,0.8)]' : 'border-beige bg-white hover:-translate-y-0.5 hover:border-cocoa/50 hover:shadow-md'}`}
+                    >
+                      {on && <motion.span layoutId={`pd-variant-${product.slug}`} className="absolute inset-0 bg-cocoa" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}
+                      <span className="relative block">
+                        <span className="block font-serif text-[15px] font-semibold sm:text-base">{v.label}</span>
+                        {v.note && <span className={`block text-[10.5px] leading-tight ${on ? 'text-beige' : 'text-cocoa-70'}`}>{v.note}</span>}
+                        <span className={`block text-[11px] font-semibold ${on ? 'text-gold-soft' : 'text-gold'}`}>{formatPrice(v.price)}</span>
+                      </span>
+                    </motion.button>
+                  )
+                })}
               </div>
             </fieldset>
 
@@ -163,10 +197,12 @@ function ProductView({ product }) {
                 {PACKAGING.map((p) => {
                   const on = pack === p.id
                   return (
-                    <label key={p.id} className={`flex cursor-pointer items-start gap-3 rounded-[4px] border p-3.5 transition-colors ${on ? 'border-gold bg-peach' : 'border-beige bg-white hover:border-gold/50'}`}>
+                    <label key={p.id} className={`flex cursor-pointer items-start gap-3 rounded-md border p-3.5 transition-all duration-300 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-gold/40 ${on ? 'border-gold bg-peach shadow-[0_10px_24px_-16px_rgba(168,121,53,0.9)]' : 'border-beige bg-white hover:-translate-y-0.5 hover:border-gold/50 hover:shadow-md'}`}>
                       <input type="radio" name="pack" checked={on} onChange={() => setPack(p.id)} className="sr-only" />
-                      <span className={`mt-0.5 grid h-4 w-4 shrink-0 place-items-center rounded-full border ${on ? 'border-cocoa' : 'border-cocoa/40'}`}>
-                        {on && <span className="h-2 w-2 rounded-full bg-cocoa" />}
+                      <span className={`mt-0.5 grid h-4 w-4 shrink-0 place-items-center rounded-full border transition-colors ${on ? 'border-cocoa' : 'border-cocoa/40'}`}>
+                        <AnimatePresence>
+                          {on && <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} transition={{ type: 'spring', stiffness: 500, damping: 26 }} className="h-2 w-2 rounded-full bg-cocoa" />}
+                        </AnimatePresence>
                       </span>
                       <span className="flex-1">
                         <span className="block text-[13px] font-semibold text-espresso">{p.name}</span>
@@ -179,19 +215,37 @@ function ProductView({ product }) {
               </div>
             </fieldset>
 
-            <div className="mt-6 flex items-center gap-2.5">
+            <div ref={ctaRef} className="mt-6 flex flex-wrap items-center gap-2.5 min-[400px]:flex-nowrap">
               <QuantitySelector value={qty} onChange={setQty} />
-              <button onClick={() => add(true)} className="btn btn-primary h-12 flex-1 !px-3">
-                <ShoppingBag size={14} /> Add to bag — {formatPrice(unit * qty)}
-              </button>
-              <button
+              <motion.button
+                whileTap={{ scale: 0.97 }}
+                onClick={() => add(true)}
+                className={`btn h-12 min-w-0 flex-1 !px-3 max-[399px]:order-last max-[399px]:basis-full ${added ? 'bg-[#3F6B2A] text-ivory' : 'btn-primary'}`}
+              >
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.span
+                    key={added ? 'added' : 'add'}
+                    initial={{ y: 10, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    exit={{ y: -10, opacity: 0 }}
+                    transition={{ duration: 0.2 }}
+                    className="inline-flex items-center gap-2 truncate"
+                  >
+                    {added ? <><Check size={15} /> Added to bag</> : <><ShoppingBag size={14} /> Add to bag — {formatPrice(unit * qty)}</>}
+                  </motion.span>
+                </AnimatePresence>
+              </motion.button>
+              <motion.button
+                whileTap={{ scale: 0.85 }}
                 onClick={() => toggleWishlist(product.slug)}
                 aria-pressed={saved}
                 aria-label={saved ? 'Remove from wishlist' : 'Add to wishlist'}
-                className="grid h-12 w-12 shrink-0 place-items-center rounded-[3px] border border-beige bg-white text-cocoa transition-colors hover:border-cocoa"
+                className={`grid h-12 w-12 shrink-0 place-items-center rounded-[3px] border bg-white transition-colors hover:border-cocoa max-[399px]:ml-auto ${saved ? 'border-cocoa/50 text-[#B3261E]' : 'border-beige text-cocoa'}`}
               >
-                <Heart size={17} strokeWidth={1.5} fill={saved ? 'currentColor' : 'none'} />
-              </button>
+                <motion.span key={saved ? 'on' : 'off'} initial={{ scale: saved ? 0.4 : 1 }} animate={{ scale: [saved ? 0.4 : 1, saved ? 1.25 : 1, 1] }} transition={{ duration: 0.4 }}>
+                  <Heart size={17} strokeWidth={1.5} fill={saved ? 'currentColor' : 'none'} />
+                </motion.span>
+              </motion.button>
             </div>
             <button
               onClick={() => {
@@ -303,17 +357,216 @@ function ProductView({ product }) {
         </ul>
       </section>
 
+      <AnimatePresence>{zoom && <Lightbox product={product} gallery={gallery} active={active} go={go} onClose={closeZoom} />}</AnimatePresence>
+
+      {/* phones / tablets: sticky buy bar */}
       <AnimatePresence>
-        {zoom && (
-          <motion.div data-lenis-prevent className="fixed inset-0 z-[90] grid place-items-center bg-espresso/85 p-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setZoom(false)}>
-            <button aria-label="Close" className="absolute top-4 right-4 grid h-10 w-10 place-items-center rounded-full bg-ivory text-espresso"><X size={18} /></button>
-            <motion.div initial={{ scale: 0.95 }} animate={{ scale: 1 }} className="w-full max-w-4xl" onClick={(e) => e.stopPropagation()}>
-              <SmartImage src={gallery[active].src} alt={product.name} art={gallery[active].art} position={gallery[active].focus} className="aspect-[4/3] rounded-md" />
-            </motion.div>
+        {barOn && (
+          <motion.div
+            initial={{ y: '110%' }}
+            animate={{ y: 0 }}
+            exit={{ y: '110%' }}
+            transition={{ type: 'spring', stiffness: 360, damping: 34 }}
+            className="fixed inset-x-0 bottom-0 z-[60] border-t border-gold/25 bg-[#FFFCF7]/95 px-3 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] shadow-[0_-12px_30px_-18px_rgba(43,18,13,0.45)] backdrop-blur-md"
+          >
+            <div className="mx-auto flex max-w-2xl items-center gap-3">
+              <SmartImage src={productImage(product)} alt="" art={product.art} position={product.focus} label={false} className="h-11 w-11 shrink-0 rounded-md" />
+              <div className="min-w-0 flex-1">
+                <p className="truncate font-serif text-[15px] leading-tight font-semibold text-espresso">{product.name}</p>
+                <p className="truncate text-[11px] text-cocoa-70">
+                  {variant.label} · {packaging.name} · <span className="font-semibold text-cocoa">{formatPrice(unit * qty)}</span>
+                </p>
+              </div>
+              <motion.button whileTap={{ scale: 0.95 }} onClick={() => add(true)} className="btn btn-primary h-11 shrink-0 !px-4">
+                {added ? <Check size={15} /> : <ShoppingBag size={14} />} {added ? 'Added' : 'Add'}
+              </motion.button>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
     </>
+  )
+}
+
+/**
+ * Product gallery: swipe (or drag) between photos, arrow buttons and keyboard arrows,
+ * a hover magnifier on mouse/trackpad devices, dot indicators on phones.
+ */
+function Gallery({ product, gallery, active, go, onZoom }) {
+  const fine = useMedia('(hover: hover) and (pointer: fine)')
+  const [lens, setLens] = useState(null) // cursor position in % while magnifying
+  const [dir, setDir] = useState(1)
+  const step = (d) => {
+    setDir(d)
+    go(d)
+  }
+  const pick = (i) => {
+    setDir(i > active ? 1 : -1)
+    go(i - active)
+  }
+  const g = gallery[active]
+
+  return (
+    <>
+      <div
+        className="card group relative overflow-hidden p-2 outline-none focus-visible:ring-2 focus-visible:ring-gold"
+        tabIndex={0}
+        role="region"
+        aria-roledescription="carousel"
+        aria-label={`${product.name} photos`}
+        onKeyDown={(e) => {
+          if (e.key === 'ArrowRight') step(1)
+          if (e.key === 'ArrowLeft') step(-1)
+        }}
+      >
+        <div
+          className={`relative aspect-[4/3] overflow-hidden rounded ${fine ? 'cursor-zoom-in' : ''}`}
+          onMouseMove={
+            fine
+              ? (e) => {
+                  const r = e.currentTarget.getBoundingClientRect()
+                  setLens({ x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100 })
+                }
+              : undefined
+          }
+          onMouseLeave={() => setLens(null)}
+          onClick={fine ? onZoom : undefined}
+        >
+          <AnimatePresence initial={false} custom={dir} mode="popLayout">
+            <motion.div
+              key={active}
+              custom={dir}
+              variants={{
+                enter: (d) => ({ x: `${d * 18}%`, opacity: 0 }),
+                center: { x: 0, opacity: 1 },
+                exit: (d) => ({ x: `${d * -18}%`, opacity: 0 }),
+              }}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              transition={{ duration: 0.45, ease: EASE }}
+              drag={fine ? false : 'x'}
+              dragConstraints={{ left: 0, right: 0 }}
+              dragElastic={0.25}
+              onDragEnd={(e, { offset, velocity }) => {
+                if (offset.x < -50 || velocity.x < -400) step(1)
+                else if (offset.x > 50 || velocity.x > 400) step(-1)
+              }}
+              className="absolute inset-0 touch-pan-y"
+            >
+              <SmartImage
+                src={g.src}
+                alt={`${product.name} — ${g.label}`}
+                art={g.art}
+                position={g.focus}
+                className="pd-lens h-full w-full"
+                imgClassName={`!transition-[opacity,transform] !duration-300 ease-out ${lens ? 'scale-[1.6]' : 'scale-100'}`}
+                eager
+              />
+            </motion.div>
+          </AnimatePresence>
+          {/* the image above moves its origin with the cursor; keep the origin in sync */}
+          <style>{lens ? `.pd-lens img{transform-origin:${lens.x}% ${lens.y}%}` : ''}</style>
+        </div>
+
+        {product.badge && (
+          <div className="pointer-events-none absolute top-5 left-5 flex flex-col items-start gap-1">
+            <span className="chip bg-espresso text-ivory">{product.badge}</span>
+            <span className="chip bg-ivory/90 text-espresso">{product.kicker}</span>
+          </div>
+        )}
+
+        {/* prev / next */}
+        {[
+          [-1, ChevronLeft, 'left-4', 'Previous photo'],
+          [1, ChevronRight, 'right-4', 'Next photo'],
+        ].map(([d, Icon, pos, label]) => (
+          <button
+            key={d}
+            type="button"
+            onClick={() => step(d)}
+            aria-label={label}
+            className={`absolute top-1/2 ${pos} grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-espresso shadow-md transition-all hover:bg-cocoa hover:text-ivory lg:opacity-0 lg:group-hover:opacity-100 lg:focus-visible:opacity-100`}
+          >
+            <Icon size={18} />
+          </button>
+        ))}
+
+        {/* counter + dots + enlarge */}
+        <div className="absolute inset-x-5 bottom-5 flex items-center justify-between gap-3">
+          <span className="rounded-full bg-espresso/70 px-2.5 py-1 text-[10.5px] font-semibold tracking-[0.12em] text-ivory backdrop-blur-sm">
+            {active + 1} / {gallery.length} · {g.label}
+          </span>
+          <div className="flex gap-1.5 sm:hidden" aria-hidden>
+            {gallery.map((_, i) => (
+              <span key={i} className={`h-1.5 rounded-full transition-all ${i === active ? 'w-5 bg-white' : 'w-1.5 bg-white/55'}`} />
+            ))}
+          </div>
+          <button onClick={onZoom} aria-label="Enlarge image" className="grid h-9 w-9 place-items-center rounded-md bg-white/90 text-espresso shadow transition-colors hover:bg-cocoa hover:text-ivory">
+            <ZoomIn size={16} />
+          </button>
+        </div>
+      </div>
+
+      <div className="mt-3 grid grid-cols-4 gap-2 sm:gap-3">
+        {gallery.map((t, i) => (
+          <button key={i} onClick={() => pick(i)} aria-label={`Show ${t.label}`} aria-pressed={active === i} className="group/t text-left">
+            <span className={`block overflow-hidden rounded transition-all duration-300 ${active === i ? 'ring-2 ring-cocoa ring-offset-2 ring-offset-peach' : 'opacity-70 ring-1 ring-beige group-hover/t:-translate-y-0.5 group-hover/t:opacity-100 group-hover/t:shadow-md'}`}>
+              <SmartImage src={t.src} alt="" art={t.art} position={t.focus} label={false} className="aspect-[4/5]" imgClassName="transition-transform duration-500 group-hover/t:scale-105" />
+            </span>
+            <span className={`mt-1.5 block truncate text-[10px] tracking-wide ${active === i ? 'font-semibold text-espresso' : 'text-cocoa-70'}`}>{t.label}</span>
+          </button>
+        ))}
+      </div>
+    </>
+  )
+}
+
+function Lightbox({ product, gallery, active, go, onClose }) {
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose()
+      if (e.key === 'ArrowRight') go(1)
+      if (e.key === 'ArrowLeft') go(-1)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [go, onClose])
+  const g = gallery[active]
+  return (
+    <motion.div
+      data-lenis-prevent
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${product.name} photo viewer`}
+      className="fixed inset-0 z-[90] flex flex-col items-center justify-center gap-4 bg-espresso/90 p-4 backdrop-blur-sm"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      onClick={onClose}
+    >
+      <button autoFocus aria-label="Close" onClick={onClose} className="absolute top-4 right-4 grid h-10 w-10 place-items-center rounded-full bg-ivory text-espresso hover:bg-gold-soft">
+        <X size={18} />
+      </button>
+      <div className="relative w-full max-w-4xl" onClick={(e) => e.stopPropagation()}>
+        <AnimatePresence mode="wait">
+          <motion.div key={active} initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3, ease: EASE }}>
+            <SmartImage src={g.src} alt={`${product.name} — ${g.label}`} art={g.art} position={g.focus} className="aspect-[4/3] max-h-[78svh] w-full rounded-md" />
+          </motion.div>
+        </AnimatePresence>
+        {[
+          [-1, ChevronLeft, 'left-2 sm:-left-14', 'Previous photo'],
+          [1, ChevronRight, 'right-2 sm:-right-14', 'Next photo'],
+        ].map(([d, Icon, pos, label]) => (
+          <button key={d} onClick={() => go(d)} aria-label={label} className={`absolute top-1/2 ${pos} grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-ivory/90 text-espresso hover:bg-gold-soft`}>
+            <Icon size={20} />
+          </button>
+        ))}
+      </div>
+      <p className="text-[11px] font-semibold tracking-[0.16em] text-ivory/75 uppercase" onClick={(e) => e.stopPropagation()}>
+        {active + 1} / {gallery.length} · {g.label}
+      </p>
+    </motion.div>
   )
 }
 

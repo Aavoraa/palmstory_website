@@ -1,10 +1,10 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { AnimatePresence, motion, useMotionValue, animate, useDragControls } from 'framer-motion'
 import { X, Send, ShoppingBag, ArrowUpRight, RotateCcw, Move } from 'lucide-react'
 import { reply, greeting } from '../../lib/karuBot'
 import { useStore } from '../../context/StoreContext'
-import { formatPrice, fromPrice, productImage, getProduct } from '../../data/products'
+import { formatPrice, fromPrice, productImage } from '../../data/products'
 import { whatsappOrderLink, INSTAGRAM_URL } from '../../lib/orderLinks'
 import { WhatsApp, Instagram } from '../ui/Icons'
 
@@ -185,71 +185,16 @@ export default function KaruChat() {
     }
   }, [messages])
 
-  // friendly hello bubble, once per session, after the page settles
-  useEffect(() => {
-    let shown = false
-    try {
-      shown = sessionStorage.getItem('tps.karuHint') === '1'
-    } catch {
-      /* ignore */
-    }
-    if (shown) return
-    const t = setTimeout(() => {
-      setHint(true)
-      try {
-        sessionStorage.setItem('tps.karuHint', '1')
-      } catch {
-        /* ignore */
-      }
-    }, 9000)
-    const h = setTimeout(() => setHint(false), 17000)
-    return () => {
-      clearTimeout(t)
-      clearTimeout(h)
-    }
-  }, [])
-
-  // ── order nudge: Karu gets excited and recommends ordering straight on WhatsApp or Instagram
-  //    (once per page per visit). Shop / collection / product / gifting pages: after 2.6s.
-  //    Home page: after 8s. ──
-  const { pathname } = useLocation()
+  // Karu no longer pops up speech bubbles on its own (the hello hint and the "Order in one tap"
+  // nudge were removed). Karu still opens the chat when tapped. The state stays so the bubble
+  // markup below can be switched back on later by setting it again.
   const [nudge, setNudge] = useState(null)
-  useEffect(() => {
-    const shopping = /^\/(shop|collections|product|gifting)(\/|$)/.test(pathname)
-    const home = pathname === '/'
-    if (!shopping && !home) return
-    let seen = []
-    try {
-      seen = JSON.parse(sessionStorage.getItem('tps.karuNudged') || '[]')
-    } catch {
-      /* ignore */
-    }
-    if (seen.includes(pathname)) return
-    const slug = pathname.startsWith('/product/') ? pathname.split('/')[2] : null
-    const product = slug ? getProduct(slug) : null
-    let hide
-    const reveal = () => {
-      setHint(false)
-      setNudge(
-        product
-          ? { title: `Order the ${product.name.replace(/^The /, '')} in one tap`, wa: whatsappOrderLink(product.name) }
-          : { title: home ? 'Like what you see? Order in one tap' : 'Order in one tap', wa: whatsappOrderLink() },
-      )
-      try {
-        sessionStorage.setItem('tps.karuNudged', JSON.stringify([...seen, pathname].slice(-30)))
-      } catch {
-        /* ignore */
-      }
-      hide = setTimeout(() => setNudge(null), 15000)
-    }
 
-    const show = setTimeout(reveal, home ? 8000 : 2600)
-    return () => {
-      clearTimeout(show)
-      clearTimeout(hide)
-      setNudge(null)
-    }
-  }, [pathname])
+  // Tell other floating bubbles (the WhatsApp bulk-orders bubble) when Karu is talking,
+  // so on phones only one speech bubble shows at a time.
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent('tps:karu-bubble', { detail: Boolean(nudge || hint || open) }))
+  }, [nudge, hint, open])
 
   useEffect(() => {
     if (!open) return

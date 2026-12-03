@@ -130,7 +130,7 @@ export const CONTACT = {
   phone: '+91 90039 81546',
   phoneHref: 'tel:+919003981546',
   whatsappHref: 'https://wa.me/919003981546',
-  email: 'cara@thepalmstory.com',
+  email: 'care@thepalmstory.com',
 }
 
 export const SOCIAL = [

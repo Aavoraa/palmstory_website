@@ -154,7 +154,7 @@ export default function Footer() {
           <p className="eyebrow !text-gold-soft/80">Email</p>
           <a href={`mailto:${CONTACT.email}`} className="mt-1.5 inline-block font-serif text-xl break-all text-ivory hover:text-gold-soft sm:text-[22px]">{CONTACT.email}</a>
           <p className="eyebrow mt-6 !text-gold-soft/80">Phone / WhatsApp</p>
-          <a href={CONTACT.phoneHref} className="mt-1.5 inline-block font-serif text-xl whitespace-nowrap text-ivory hover:text-gold-soft sm:text-[22px]">{CONTACT.phone}</a>
+          <a href={CONTACT.phoneHref} className="mt-1.5 inline-block font-serif text-xl font-bold tracking-[-0.01em] whitespace-nowrap text-ivory [font-variant-numeric:lining-nums] hover:text-gold-soft sm:text-[22px]">{CONTACT.phone}</a>
           <p className="mt-1.5 text-[13px] text-beige/70">Monday – Saturday, 10am – 7pm</p>
         </div>
       </div>

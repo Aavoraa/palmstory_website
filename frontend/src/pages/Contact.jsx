@@ -52,7 +52,7 @@ export default function Contact() {
                     <p className="field-label">{l}</p>
                     {href ? (
                       <>
-                        <a href={href} className="mt-1 block font-serif text-2xl hover:text-gold">{v}</a>
+                        <a href={href} className={`mt-1 block font-serif text-2xl hover:text-gold ${href.startsWith('tel:') ? 'font-bold tracking-[-0.01em] [font-variant-numeric:lining-nums]' : ''}`}>{v}</a>
                         <a href={CONTACT.whatsappHref} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block text-[11px] font-semibold tracking-[0.18em] text-gold uppercase underline underline-offset-4 hover:text-cocoa">
                           Chat on WhatsApp
                         </a>

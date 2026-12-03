@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { X } from 'lucide-react'
 import { WhatsApp } from './Icons'
 import { CONTACT } from '../../data/site'
+import useMedia from '../../hooks/useMedia'
 
 // ready-made message for bulk enquiries
 const BULK_LINK = `${CONTACT.whatsappHref}?text=${encodeURIComponent(
@@ -20,6 +21,15 @@ const BULK_LINK = `${CONTACT.whatsappHref}?text=${encodeURIComponent(
 export default function WhatsAppFloat() {
   const [dismissed, setDismissed] = useState(false)
   const [show, setShow] = useState(false)
+  // Phones: while Karu's speech bubble is up, tuck ours away so the two never overlap;
+  // it comes back when Karu's bubble closes. Wider screens have room for both.
+  const phone = useMedia('(max-width: 639px)')
+  const [karuTalking, setKaruTalking] = useState(false)
+  useEffect(() => {
+    const on = (e) => setKaruTalking(Boolean(e.detail))
+    window.addEventListener('tps:karu-bubble', on)
+    return () => window.removeEventListener('tps:karu-bubble', on)
+  }, [])
 
   // the bubble pops up a moment after the page opens
   useEffect(() => {
@@ -55,7 +65,7 @@ export default function WhatsAppFloat() {
       </a>
 
       <AnimatePresence>
-        {show && !dismissed && (
+        {show && !dismissed && !(phone && karuTalking) && (
           <motion.div
             role="status"
             initial={{ opacity: 0, y: 10, scale: 0.95 }}

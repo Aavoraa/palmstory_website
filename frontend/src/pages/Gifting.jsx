@@ -12,10 +12,10 @@ import useDocumentTitle from '../hooks/useDocumentTitle'
  *   4. Many gifts corporate & bulk invitation
  */
 const OCCASIONS = [
-  { title: 'Deepavali', text: 'Tins of jangiri, laddu and Mysore Pak for the festival of lights.', img: '/images/products/festive-celebration-box.jpg' },
-  { title: 'Pongal', text: 'Celebrate the harvest with palm jaggery sweets and cakes.', img: '/images/products/karupatti-halwa.jpg' },
-  { title: 'Weddings', text: 'Return gifts and keepsake boxes, finished in chocolate and gold.', img: '/images/products/signature-hamper.jpg' },
-  { title: 'Corporate', text: 'Elegant hampers for clients and teams, with your note on every box.', img: '/images/products/heritage-sweet-tin.jpg' },
+  { title: 'Deepavali', text: 'Tins of jangiri, laddu and Mysore Pak for the festival of lights.', img: '/images/products/festive-celebration-box.jpg?v=20261201' },
+  { title: 'Pongal', text: 'Celebrate the harvest with palm jaggery sweets and cakes.', img: '/images/products/karupatti-halwa.jpg?v=20261201' },
+  { title: 'Weddings', text: 'Return gifts and keepsake boxes, finished in chocolate and gold.', img: '/images/products/signature-hamper.jpg?v=20261201' },
+  { title: 'Corporate', text: 'Elegant hampers for clients and teams, with your note on every box.', img: '/images/products/heritage-sweet-tin.jpg?v=20261201' },
 ]
 
 const STEPS = [
@@ -34,7 +34,7 @@ export default function Gifting() {
         eyebrow="The royal gifting suite"
         lines={[['Gift a Little', 'text-espresso'], ['Tradition.', 'italic text-cocoa']]}
         text="Thoughtfully crafted sweets in keepsake tins and wax-sealed boxes — for weddings, festivals and the people who matter."
-        image="/images/brand/gift-box-sealed.jpg"
+        image="/images/brand/gift-box-sealed.jpg?v=20261201"
         imageAlt="The Palm Story ivory gift box sealed with a gold wax seal"
       />
       <Occasions items={OCCASIONS} />

@@ -50,7 +50,7 @@ export default function AboutSection() {
     <section ref={ref} aria-labelledby="heritage-h" className="relative overflow-hidden bg-[linear-gradient(180deg,#FDF9F3,#FBF1E3)] pt-16 lg:pt-20">
       {/* palm frond, top-left */}
       <motion.img
-        src="/images/journey/palm-leaf.jpg"
+        src="/images/journey/palm-leaf.jpg?v=20261201"
         alt=""
         aria-hidden="true"
         style={{ rotate: leafRotate, maskImage: 'radial-gradient(ellipse 70% 80% at 70% 30%, #000 30%, transparent 100%)', WebkitMaskImage: 'radial-gradient(ellipse 70% 80% at 70% 30%, #000 30%, transparent 100%)' }}
@@ -177,9 +177,9 @@ export default function AboutSection() {
 
             {/* sketched palm landscape */}
             <div className="relative mt-2 h-32 overflow-hidden sm:h-36">
-              <img src="/images/heritage/sketch-strip.jpg" alt="" aria-hidden="true" className="absolute inset-x-0 bottom-0 w-full mix-blend-multiply" style={{ maskImage: 'linear-gradient(180deg, transparent, #000 40%)', WebkitMaskImage: 'linear-gradient(180deg, transparent, #000 40%)' }} />
-              <motion.img initial={{ opacity: 0, x: -20 }} animate={cardIn ? { opacity: 1, x: 0 } : {}} transition={{ duration: 1, delay: sealDelay - 0.3 }} style={{ maskImage: 'radial-gradient(ellipse 60% 65% at 50% 60%, #000 45%, transparent 100%)', WebkitMaskImage: 'radial-gradient(ellipse 60% 65% at 50% 60%, #000 45%, transparent 100%)' }} src="/images/heritage/sketch-left.jpg" alt="" aria-hidden="true" className="absolute bottom-0 left-2 h-full mix-blend-multiply" />
-              <motion.img initial={{ opacity: 0, x: 20 }} animate={cardIn ? { opacity: 1, x: 0 } : {}} transition={{ duration: 1, delay: sealDelay - 0.3 }} style={{ maskImage: 'radial-gradient(ellipse 60% 65% at 50% 60%, #000 45%, transparent 100%)', WebkitMaskImage: 'radial-gradient(ellipse 60% 65% at 50% 60%, #000 45%, transparent 100%)' }} src="/images/heritage/sketch-right.jpg" alt="" aria-hidden="true" className="absolute right-2 bottom-0 h-full mix-blend-multiply" />
+              <img src="/images/heritage/sketch-strip.jpg?v=20261201" alt="" aria-hidden="true" className="absolute inset-x-0 bottom-0 w-full mix-blend-multiply" style={{ maskImage: 'linear-gradient(180deg, transparent, #000 40%)', WebkitMaskImage: 'linear-gradient(180deg, transparent, #000 40%)' }} />
+              <motion.img initial={{ opacity: 0, x: -20 }} animate={cardIn ? { opacity: 1, x: 0 } : {}} transition={{ duration: 1, delay: sealDelay - 0.3 }} style={{ maskImage: 'radial-gradient(ellipse 60% 65% at 50% 60%, #000 45%, transparent 100%)', WebkitMaskImage: 'radial-gradient(ellipse 60% 65% at 50% 60%, #000 45%, transparent 100%)' }} src="/images/heritage/sketch-left.jpg?v=20261201" alt="" aria-hidden="true" className="absolute bottom-0 left-2 h-full mix-blend-multiply" />
+              <motion.img initial={{ opacity: 0, x: 20 }} animate={cardIn ? { opacity: 1, x: 0 } : {}} transition={{ duration: 1, delay: sealDelay - 0.3 }} style={{ maskImage: 'radial-gradient(ellipse 60% 65% at 50% 60%, #000 45%, transparent 100%)', WebkitMaskImage: 'radial-gradient(ellipse 60% 65% at 50% 60%, #000 45%, transparent 100%)' }} src="/images/heritage/sketch-right.jpg?v=20261201" alt="" aria-hidden="true" className="absolute right-2 bottom-0 h-full mix-blend-multiply" />
               <motion.p
                 initial={{ opacity: 0, y: 8 }}
                 animate={cardIn ? { opacity: 1, y: 0 } : {}}
@@ -198,7 +198,7 @@ export default function AboutSection() {
       {/* palm grove at sunset, rising behind the story */}
       <motion.div style={{ y: sunsetY }} className="pointer-events-none absolute bottom-0 left-0 w-full lg:w-[55%]">
         <img
-          src="/images/heritage/sunset.jpg"
+          src="/images/heritage/sunset.jpg?v=20261201"
           alt=""
           aria-hidden="true"
           className="w-full"
@@ -267,7 +267,7 @@ function ScrollSeal({ targetRef, onStamp }) {
           whileHover={{ rotate: 12, scale: 1.06 }}
           className="cursor-pointer drop-shadow-[0_10px_12px_rgba(43,18,13,0.45)]"
         >
-          <img src="/images/heritage/wax-seal.png" alt="The Palm Story wax seal" className="w-full" />
+          <img src="/images/heritage/wax-seal.png?v=20261201" alt="The Palm Story wax seal" className="w-full" />
         </motion.div>
       </motion.div>
       {/* stamp impact: gold ripple + wax flecks */}

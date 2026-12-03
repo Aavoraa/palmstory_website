@@ -28,7 +28,7 @@ export default function OurStory() {
 
 /* ───────── Opener: zoom through the word ───────── */
 const OPENER_VIDEO = '/videos/our-story-palm.mp4'
-const OPENER_POSTER = '/images/journey/step-1.jpg'
+const OPENER_POSTER = '/images/journey/step-1.jpg?v=20261201'
 
 function Opener() {
   const ref = useRef(null)
@@ -137,7 +137,7 @@ function Finale() {
 
       <div className="relative mx-auto mt-10 w-[86vw] max-w-[560px]">
         <motion.div style={{ y, scale }} className="relative">
-          <SmartImage src="/images/brand/gift-box.jpg" alt="The Palm Story keepsake box of sweets" art={{ kind: 'box', tone: 'beige' }} label={false} className="aspect-[4/3] rounded-[28px] shadow-[0_50px_90px_-50px_rgba(43,18,13,0.7)]" />
+          <SmartImage src="/images/brand/gift-box.jpg?v=20261201" alt="The Palm Story keepsake box of sweets" art={{ kind: 'box', tone: 'beige' }} label={false} className="aspect-[4/3] rounded-[28px] shadow-[0_50px_90px_-50px_rgba(43,18,13,0.7)]" />
         </motion.div>
         <motion.div style={{ opacity: shadow }} className="mx-auto -mt-4 h-6 w-3/4 rounded-[50%] bg-espresso/25 blur-xl" />
       </div>

@@ -117,7 +117,7 @@ export default function Checkout() {
   return (
     <div className="relative overflow-x-clip bg-[linear-gradient(180deg,#FBF6EC,#F6EEE0)]">
       {/* palm sketch along the bottom */}
-      <img src="/images/heritage/sketch-strip.jpg" alt="" aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-28 w-full object-cover object-bottom opacity-40 mix-blend-multiply sm:h-36" />
+      <img src="/images/heritage/sketch-strip.jpg?v=20261201" alt="" aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-28 w-full object-cover object-bottom opacity-40 mix-blend-multiply sm:h-36" />
 
       <div className="container-site relative pt-6 pb-36 sm:pt-8 sm:pb-44">
         <Stepper step={step} onStep={(n) => n < step && go(n)} />
@@ -322,7 +322,7 @@ function SpecialDelivery({ on, setOn, note, onNote }) {
   return (
     <div className="mt-10 overflow-hidden rounded-[22px] border border-gold/20 bg-[linear-gradient(135deg,#F7ECDC,#F2E2CA)] shadow-[0_18px_40px_-30px_rgba(93,23,19,0.6)]">
       <div className="flex flex-col sm:flex-row">
-        <img src="/images/checkout/gift-tin.webp" alt="A gift tin tied with twine and a wax seal" className="h-40 w-full object-cover sm:h-auto sm:w-[34%] sm:max-w-[240px] sm:shrink-0" />
+        <img src="/images/checkout/gift-tin.webp?v=20261201" alt="A gift tin tied with twine and a wax seal" className="h-40 w-full object-cover sm:h-auto sm:w-[34%] sm:max-w-[240px] sm:shrink-0" />
         <div className="flex-1 p-5 sm:p-6">
           <div className="flex items-start gap-3">
             <Gift size={26} strokeWidth={1.3} className="mt-0.5 shrink-0 text-gold" />
@@ -394,7 +394,7 @@ function Summary({ subtotal, shipping, total, lines }) {
     <aside className="overflow-hidden rounded-[22px] border border-gold/15 bg-[#FFFCF7] shadow-[0_24px_50px_-34px_rgba(43,18,13,0.55)] lg:sticky lg:top-24">
       {/* header photo */}
       <div className="relative h-[100px] bg-[linear-gradient(90deg,#2B140D,#4A2416)] sm:h-[150px]">
-        <img src="/images/checkout/selection.webp" alt="" aria-hidden="true" className="absolute inset-y-0 right-0 h-full w-[62%] object-cover [mask-image:linear-gradient(90deg,transparent,#000_35%)]" />
+        <img src="/images/checkout/selection.webp?v=20261201" alt="" aria-hidden="true" className="absolute inset-y-0 right-0 h-full w-[62%] object-cover [mask-image:linear-gradient(90deg,transparent,#000_35%)]" />
         <div className="relative flex h-full flex-col justify-center px-6 sm:px-8">
           <p className="font-serif text-[24px] leading-[1.05] text-ivory italic sm:text-[28px]">Your<br />Sweet Selection</p>
           <span className="mt-3 h-[2px] w-14 bg-gold" />

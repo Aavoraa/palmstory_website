@@ -16,32 +16,32 @@ import { scrollToY } from '../../lib/smoothScroll'
  */
 const SCENES = [
   {
-    photo: '/images/story/scene-1.webp',
+    photo: '/images/story/scene-1.webp?v=20261201',
     side: 'right',
     bg: 'linear-gradient(90deg,#FBF1E6 0%,#FAEAD8 50%,#F8E2C6 100%)',
     cta: { label: 'Shop Karupatti sweets', to: '/', icon: ShoppingBag },
   },
   {
-    photo: '/images/story/scene-2.webp',
+    photo: '/images/story/scene-2.webp?v=20261201',
     side: 'left',
     dark: true,
     bg: 'radial-gradient(110% 90% at 85% 25%,#4A2414 0%,#2B150B 55%,#1C0D06 100%)',
     cta: { label: 'Order Karupatti in bulk', to: '/contact?topic=bulk-karupatti', icon: Package },
   },
   {
-    photo: '/images/story/scene-3.webp',
+    photo: '/images/story/scene-3.webp?v=20261201',
     side: 'left',
     bg: 'linear-gradient(90deg,#F7E3C9 0%,#FCEEDC 45%,#FDF3E6 100%)',
     cta: { label: 'Explore the sweets', to: '/', icon: Sparkles },
   },
   {
-    photo: '/images/story/scene-4.webp',
+    photo: '/images/story/scene-4.webp?v=20261201',
     side: 'right',
     bg: 'linear-gradient(90deg,#FDF3E6 0%,#FDF0DF 55%,#F7E2C7 100%)',
     cta: { label: 'Shop our creations', to: '/', icon: ShoppingBag },
   },
   {
-    photo: '/images/story/scene-5.webp',
+    photo: '/images/story/scene-5.webp?v=20261201',
     side: 'left',
     bg: 'linear-gradient(90deg,#F6E2C8 0%,#FDEEDC 45%,#FEF3E7 100%)',
     cta: { label: 'Explore gifting', to: '/gifting', icon: Gift },

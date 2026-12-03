@@ -58,8 +58,8 @@ function ProductView({ product }) {
   const gallery = [
     { src: productImage(product, 1), art: product.art, label: 'Hero profile', focus: product.focus },
     { src: productImage(product, 2), art: { ...product.art, tone: product.art.tone === 'ivory' ? 'beige' : 'ivory' }, label: 'Close-up' },
-    { src: '/images/brand/craft-2.jpg', art: { kind: 'pot', tone: 'beige' }, label: 'In the making' },
-    { src: '/images/products/heritage-sweet-tin.jpg', art: { kind: 'tin', tone: 'beige' }, label: 'Packaging' },
+    { src: '/images/brand/craft-2.jpg?v=20261201', art: { kind: 'pot', tone: 'beige' }, label: 'In the making' },
+    { src: '/images/products/heritage-sweet-tin.jpg?v=20261201', art: { kind: 'tin', tone: 'beige' }, label: 'Packaging' },
   ]
   // same category first, then the rest of the menu
   const others = PRODUCTS.filter((p) => p.slug !== product.slug)

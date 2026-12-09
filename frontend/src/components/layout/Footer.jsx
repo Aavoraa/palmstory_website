@@ -51,7 +51,7 @@ export default function Footer() {
   return (
     <footer className="relative overflow-hidden bg-cocoa text-ivory">
       {/* faint palm watermark */}
-      <img src="/images/logo/mark-light.png" alt="" aria-hidden="true" className="pointer-events-none absolute -right-20 -bottom-24 w-[420px] opacity-[0.05]" />
+      <img src="/images/logo/mark-light.webp" alt="" aria-hidden="true" className="pointer-events-none absolute -right-20 -bottom-24 w-[420px] opacity-[0.05]" />
 
       {/* newsletter */}
       <div className="container-site relative grid gap-10 py-16 lg:grid-cols-2 lg:items-end lg:py-20">
@@ -162,7 +162,7 @@ export default function Footer() {
       <div className="relative border-t border-gold/20 bg-espresso/40">
         <div className="container-site flex flex-col items-center justify-between gap-4 py-6 text-[11px] tracking-[0.14em] text-ivory/55 sm:flex-row">
           <Link to="/" aria-label="The Palm Story — home" className="flex flex-col items-center gap-3 text-center sm:flex-row sm:gap-4 sm:text-left">
-            <img src="/images/logo/logo-gold.png" alt="The Palm Story" width="520" height="533" className="w-14" loading="lazy" />
+            <img src="/images/logo/logo-gold.webp" alt="The Palm Story" width="520" height="533" className="w-14" loading="lazy" />
             <span>© {new Date().getFullYear()} The Palm Story. All rights reserved.</span>
           </Link>
           <p>Crafted with Karupatti in Tamil Nadu, India</p>

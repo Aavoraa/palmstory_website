@@ -81,7 +81,7 @@ export default function Loader({ onExitStart, onDone }) {
         >
           {/* faint palm shadow */}
           <motion.img
-            src="/images/brand/palm-shadow-right.jpg"
+            src="/images/brand/palm-shadow-right.webp"
             alt=""
             aria-hidden="true"
             initial={{ opacity: 0, x: 30 }}
@@ -102,8 +102,8 @@ export default function Loader({ onExitStart, onDone }) {
               transition={{ duration: phase === 'done' ? 0.45 : 0.9, ease: EASE }}
               className="relative h-24 w-[76px] sm:h-28 sm:w-[88px]"
             >
-              <img src="/images/logo/mark.png" alt="" className="absolute inset-0 h-full w-full object-contain opacity-[0.13] grayscale" />
-              <img src="/images/logo/mark.png" alt="" style={{ clipPath: fill }} className="absolute inset-0 h-full w-full object-contain" />
+              <img src="/images/logo/mark.webp" alt="" className="absolute inset-0 h-full w-full object-contain opacity-[0.13] grayscale" />
+              <img src="/images/logo/mark.webp" alt="" style={{ clipPath: fill }} className="absolute inset-0 h-full w-full object-contain" />
               {/* syrup line riding the fill edge */}
               <span
                 aria-hidden="true"

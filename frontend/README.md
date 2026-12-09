@@ -29,11 +29,11 @@ replace each file with the original high-resolution photo (same file name) befor
 Every image slot shows an illustrated, labelled **placeholder** until a real file exists.
 Drop files in with the names below — no code changes needed (full map in the root `README.md`):
 
-- `public/images/products/<product-slug>.jpg` (+ `-2.jpg`, `-3.jpg` for the gallery)
-- `public/images/banners/banner-1.jpg … banner-5.jpg`
-- `public/images/story/story-1.jpg … story-5.jpg`
-- `public/images/categories/sweets.jpg`, `cakes.jpg`, `savories.jpg`
-- `public/images/brand/gifting.jpg`, `about.jpg`, `about-2.jpg`
+- `public/images/products/<product-slug>.webp` (+ `-2.webp`, `-3.webp` for the gallery)
+- `public/images/banners/banner-1.webp … banner-5.webp`
+- `public/images/story/story-1.webp … story-5.webp`
+- `public/images/categories/sweets.webp`, `cakes.webp`, `savories.webp`
+- `public/images/brand/gifting.webp`, `about.webp`, `about-2.webp`
 - `public/videos/brand-intro.mp4`
 
 Once the banners are real, remove the "Banner N · placeholder" tag in `src/components/home/Hero.jsx`.

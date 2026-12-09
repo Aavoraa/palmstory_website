@@ -29,7 +29,7 @@ export default function About() {
       <section className="container-site grid items-center gap-14 py-20 lg:grid-cols-2 lg:gap-24 lg:py-28">
         <Reveal>
           <div className="relative overflow-hidden rounded-t-[999px] ring-1 ring-gold/40">
-            <SmartImage src="/images/brand/about.jpg" alt="Inside The Palm Story kitchen" art={{ kind: 'pot', tone: 'beige' }} className="aspect-[4/5]" />
+            <SmartImage src="/images/brand/about.webp" alt="Inside The Palm Story kitchen" art={{ kind: 'pot', tone: 'beige' }} className="aspect-[4/5]" />
           </div>
         </Reveal>
         <div>

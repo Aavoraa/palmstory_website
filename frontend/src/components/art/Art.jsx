@@ -430,7 +430,7 @@ const SCENES = {
         <ellipse cx="200" cy="206" rx="106" ry="28" fill="none" stroke={`url(#${id('gold')})`} strokeWidth="3" />
         <ellipse cx="200" cy="206" rx="84" ry="20" fill="none" stroke="#C99A55" strokeWidth="0.8" opacity="0.8" />
         {/* emblem */}
-        <image href={dark ? '/images/logo/mark.png?v=20261201' : '/images/logo/mark-light.png?v=20261201'} x="174" y="252" width="52" height="66" preserveAspectRatio="xMidYMid meet" />
+        <image href={dark ? '/images/logo/mark.webp?v=20261201' : '/images/logo/mark-light.webp?v=20261201'} x="174" y="252" width="52" height="66" preserveAspectRatio="xMidYMid meet" />
         <text x="200" y="334" textAnchor="middle" fontFamily="Playfair Display, Georgia, serif" fontSize="11" letterSpacing="3" fill="#C99A55">
           THE PALM STORY
         </text>
@@ -469,7 +469,7 @@ const SCENES = {
           <path d="M0 0 L -14 30 M0 0 L 12 32" stroke="#C99A55" strokeWidth="6" strokeLinecap="round" />
           <circle r="7" fill="#E8C98F" />
         </g>
-        <image href="/images/logo/mark-light.png?v=20261201" x={x + 18} y={y + 34} width="34" height="44" />
+        <image href="/images/logo/mark-light.webp?v=20261201" x={x + 18} y={y + 34} width="34" height="44" />
         {hamper && <Sphere id={id} cx={334} cy={y + h + 2} r={20} pal="amber" seed={4} />}
       </g>
     )

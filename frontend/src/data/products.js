@@ -2,9 +2,9 @@
  * THE PALM STORY — product catalogue
  * ------------------------------------------------------------
  * Edit names, prices, weights and copy here.
- * Photography: /public/images/products/<slug>.jpg (main) and
+ * Photography: /public/images/products/<slug>.webp (main) and
  *   (optional) focus: 'x% y%' keeps the sweet centred when a frame crops it;
- *   <slug>-2.jpg, <slug>-3.jpg (gallery). Missing files fall back
+ *   <slug>-2.webp, <slug>-3.webp (gallery). Missing files fall back
  *   to an illustrated, labelled placeholder (art).
  */
 
@@ -15,7 +15,7 @@ export const CATEGORIES = [
     title: 'The Artisanal Sweets Collection',
     kicker: 'Mysore pak · laddu · halwa · katli',
     tagline: 'Slow-cooked in bronze urulis with unrefined palm jaggery, pure ghee and heirloom recipes.',
-    image: '/images/categories/sweets.jpg?v=20261201',
+    image: '/images/categories/sweets.webp?v=20261201',
     art: { kind: 'laddu', tone: 'beige' },
     cta: 'Discover sweets',
     subs: [
@@ -31,7 +31,7 @@ export const CATEGORIES = [
     title: 'Palm Jaggery Cakes',
     kicker: 'Oven-baked slow gastronomy',
     tagline: 'An assorted box of our palm jaggery cakes and brownies, with the deep caramel warmth of Karupatti.',
-    image: '/images/categories/cakes.jpg?v=20261201',
+    image: '/images/categories/cakes.webp?v=20261201',
     art: { kind: 'cake', tone: 'ivory' },
     cta: 'Explore cakes',
   },
@@ -273,7 +273,7 @@ export const getProduct = (slug) => PRODUCTS.find((p) => p.slug === slug)
 export const getCategory = (slug) => CATEGORIES.find((c) => c.slug === slug)
 export const productsIn = (category) => PRODUCTS.filter((p) => p.category === category)
 export const featuredProducts = () => PRODUCTS.filter((p) => p.featured)
-export const productImage = (p, n = 1) => `/images/products/${p.slug}${n > 1 ? `-${n}` : ''}.jpg?v=20261201`
+export const productImage = (p, n = 1) => `/images/products/${p.slug}${n > 1 ? `-${n}` : ''}.webp?v=20261201`
 export const fromPrice = (p) => Math.min(...p.variants.map((v) => v.price))
 export const getPackaging = (id) => PACKAGING.find((x) => x.id === (PACK_ALIASES[id] || id)) || PACKAGING[0]
 

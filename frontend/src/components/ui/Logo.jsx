@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 
 /**
  * Brand lockup.
- * Default: the official horizontal logo (mark + "THE PALM STORY") from /images/logo/logo-header.png.
+ * Default: the official horizontal logo (mark + "THE PALM STORY") from /images/logo/logo-header.webp.
  * The logo files currently carry a Christmas Santa hat on the arch (originals: design/logo-original-before-santa-hat);
  * the heights below are slightly taller than before so the logo itself stays the same size with the hat on top.
  * light: mark + typeset wordmark in ivory, for dark backgrounds.
@@ -12,7 +12,7 @@ export default function Logo({ light = false, className = '' }) {
     return (
       <Link to="/" aria-label="The Palm Story — home" className={`group inline-flex items-center ${className}`}>
         <img
-          src="/images/logo/logo-header.png?v=20261201"
+          src="/images/logo/logo-header.webp?v=20261201"
           alt="The Palm Story"
           width="593"
           height="246"
@@ -24,7 +24,7 @@ export default function Logo({ light = false, className = '' }) {
   return (
     <Link to="/" aria-label="The Palm Story — home" className={`group inline-flex items-center gap-2 sm:gap-3 ${className}`}>
       <img
-        src="/images/logo/mark-light.png?v=20261201"
+        src="/images/logo/mark-light.webp?v=20261201"
         alt=""
         width="521"
         height="654"

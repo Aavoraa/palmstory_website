@@ -117,7 +117,7 @@ export default function Checkout() {
   return (
     <div className="relative overflow-x-clip bg-[linear-gradient(180deg,#FBF6EC,#F6EEE0)]">
       {/* palm sketch along the bottom */}
-      <img src="/images/heritage/sketch-strip.jpg?v=20261201" alt="" aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-28 w-full object-cover object-bottom opacity-40 mix-blend-multiply sm:h-36" />
+      <img src="/images/heritage/sketch-strip.webp?v=20261201" alt="" aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-28 w-full object-cover object-bottom opacity-40 mix-blend-multiply sm:h-36" />
 
       <div className="container-site relative pt-6 pb-36 sm:pt-8 sm:pb-44">
         <Stepper step={step} onStep={(n) => n < step && go(n)} />

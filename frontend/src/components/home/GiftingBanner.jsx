@@ -36,7 +36,7 @@ export default function GiftingBanner() {
       >
         {/* palm leaf, top-right */}
         <img
-          src="/images/journey/palm-leaf.jpg?v=20261201"
+          src="/images/journey/palm-leaf.webp?v=20261201"
           alt=""
           aria-hidden="true"
           style={{ maskImage: 'radial-gradient(ellipse 70% 80% at 70% 30%, #000 30%, transparent 100%)', WebkitMaskImage: 'radial-gradient(ellipse 70% 80% at 70% 30%, #000 30%, transparent 100%)' }}
@@ -99,7 +99,7 @@ export default function GiftingBanner() {
 }
 
 const GIFT_VIDEO = '/videos/gifting-box.mp4'
-const GIFT_POSTER = '/images/brand/gift-box-open.jpg?v=20261201'
+const GIFT_POSTER = '/images/brand/gift-box-open.webp?v=20261201'
 
 /** Portrait (9:16) gift video, revealed by scroll */
 function GiftVideo() {

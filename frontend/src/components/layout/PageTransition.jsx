@@ -68,7 +68,7 @@ export default function PageTransition() {
             />
             {/* the seal */}
             <motion.img
-              src="/images/heritage/wax-seal.png?v=20261201"
+              src="/images/heritage/wax-seal.webp?v=20261201"
               alt=""
               className="relative w-full drop-shadow-[0_12px_14px_rgba(43,18,13,0.45)]"
               initial={{ y: -380, rotate: -50, scale: 1.9, opacity: 0 }}

@@ -23,7 +23,7 @@ const OFFERS = [
     points: ['Mix sweets and savories in one order', 'Custom boxes, notes and branding', 'Return gifts from 25 boxes'],
     cta: 'Sweets & Savories Bulk Order',
     tag: null, // the photo already labels both plates
-    images: ['/images/bulk/sweets-savories.webp'],
+    images: ['/images/bulk/sweets-savories.webp?v=20261201'],
     focus: '50% 62%', // keep both plates in view when the frame is wide and short
   },
   {
@@ -34,7 +34,7 @@ const OFFERS = [
     points: ['Blocks and powdered Karupatti', 'Packs from 5 kg to 100 kg', 'Regular supply for businesses'],
     cta: 'Karupatti Bulk Order',
     tag: 'Palm jaggery',
-    images: ['/images/bulk/karupatti.webp'],
+    images: ['/images/bulk/karupatti.webp?v=20261201'],
     focus: '50% 58%',
   },
 ]

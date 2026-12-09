@@ -86,7 +86,7 @@ export default function StoryCards() {
         {/* palm skyline + sun glow */}
         <motion.div style={{ y: skyY }} className="pointer-events-none absolute top-0 right-0 hidden h-[340px] w-[52%] md:block lg:top-[60px]">
           <img
-            src="/images/journey/palm-skyline.webp"
+            src="/images/journey/palm-skyline.webp?v=20261201"
             alt=""
             className="h-full w-full object-cover mix-blend-multiply"
             style={{ maskImage: 'linear-gradient(90deg, transparent 0%, #000 30%, #000 85%, transparent)', WebkitMaskImage: 'linear-gradient(90deg, transparent 0%, #000 30%, #000 85%, transparent)' }}
@@ -98,7 +98,7 @@ export default function StoryCards() {
           />
         </motion.div>
         <motion.img
-          src="/images/journey/palm-leaf.webp"
+          src="/images/journey/palm-leaf.webp?v=20261201"
           alt=""
           aria-hidden="true"
           className="pointer-events-none absolute -top-2 right-0 w-56 origin-top-right mix-blend-multiply sm:w-72 lg:top-[70px] lg:w-[22rem]"

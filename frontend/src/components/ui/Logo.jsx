@@ -12,7 +12,7 @@ export default function Logo({ light = false, className = '' }) {
     return (
       <Link to="/" aria-label="The Palm Story — home" className={`group inline-flex items-center ${className}`}>
         <img
-          src="/images/logo/logo-header.webp"
+          src="/images/logo/logo-header.webp?v=20261201"
           alt="The Palm Story"
           width="593"
           height="246"
@@ -24,7 +24,7 @@ export default function Logo({ light = false, className = '' }) {
   return (
     <Link to="/" aria-label="The Palm Story — home" className={`group inline-flex items-center gap-2 sm:gap-3 ${className}`}>
       <img
-        src="/images/logo/mark-light.webp"
+        src="/images/logo/mark-light.webp?v=20261201"
         alt=""
         width="521"
         height="654"

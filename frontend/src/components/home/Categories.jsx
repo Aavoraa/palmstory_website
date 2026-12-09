@@ -17,8 +17,8 @@ import { CATEGORIES, productsIn, productImage, formatPrice, fromPrice } from '..
  */
 const SLIDES = {
   // trim: word every name in that tab starts with — dropped from the small cards so it isn't repeated
-  sweets: { plate: '/images/categories/menu-sweets.webp', tint: '#F1E2CB', cta: 'Shop Sweets', trim: /^Karupatti /i },
-  cakes: { plate: '/images/products/karupatti-plum-cake.webp', tint: '#EBDCCB', cta: 'Shop Cakes', trim: /^Palm Jaggery /i },
+  sweets: { plate: '/images/categories/menu-sweets.webp?v=20261201', tint: '#F1E2CB', cta: 'Shop Sweets', trim: /^Karupatti /i },
+  cakes: { plate: '/images/products/karupatti-plum-cake.webp?v=20261201', tint: '#EBDCCB', cta: 'Shop Cakes', trim: /^Palm Jaggery /i },
 }
 
 const AUTO_MS = 6000

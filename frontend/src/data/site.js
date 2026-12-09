@@ -27,32 +27,32 @@ export const HERO_BANNERS = [
   {
     // Christmas plum cake banner (designed landscape artwork)
     id: "christmas-plum-cake",
-    image: "/images/banners/hero-christmas-plum-cake.webp",
-    imageSm: "/images/banners/hero-christmas-plum-cake-sm.webp",
+    image: "/images/banners/hero-christmas-plum-cake.webp?v=20261201",
+    imageSm: "/images/banners/hero-christmas-plum-cake-sm.webp?v=20261201",
     alt: "Christmas corporate gifting — premium eggless Palm Jaggery Plum Cake. For bulk orders and pre-booking call 90039 81546. Pan India delivery.",
     to: "/product/karupatti-plum-cake",
     label: "Order the Palm Jaggery Plum Cake",
   },
   {
     id: "best-sellers",
-    image: "/images/banners/hero-best-sellers.webp",
-    imageSm: "/images/banners/hero-best-sellers-sm.webp",
+    image: "/images/banners/hero-best-sellers.webp?v=20261201",
+    imageSm: "/images/banners/hero-best-sellers-sm.webp?v=20261201",
     alt: "The Palm Story — Our best selling sweets. Traditional, natural, wholesome.",
     to: "/product/karupatti-mysore-pak",
     label: "Shop our best seller",
   },
   {
     id: "bulk-orders",
-    image: "/images/banners/hero-bulk-orders.webp",
-    imageSm: "/images/banners/hero-bulk-orders-sm.webp",
+    image: "/images/banners/hero-bulk-orders.webp?v=20261201",
+    imageSm: "/images/banners/hero-bulk-orders-sm.webp?v=20261201",
     alt: "Bulk orders for every occasion — corporate gifting, festive orders, events and institutional orders.",
     to: "/contact",
     label: "Place your bulk order",
   },
   {
     id: "gifting",
-    image: "/images/banners/hero-gifting.webp",
-    imageSm: "/images/banners/hero-gifting-sm.webp",
+    image: "/images/banners/hero-gifting.webp?v=20261201",
+    imageSm: "/images/banners/hero-gifting-sm.webp?v=20261201",
     alt: "Gifting collection — traditional sweets, thoughtful gifts for corporate, festive and special occasions.",
     to: "/gifting",
     label: "Explore the gifting collection",
@@ -68,7 +68,7 @@ export const STORY = [
     text: "At dawn, skilled climbers step up the tall palmyra for its fresh, unfermented sap — a harvest that leads to natural sweetness.",
     tag: "The source",
     icon: "palm",
-    image: "/images/journey/step-1.webp",
+    image: "/images/journey/step-1.webp?v=20261201",
     art: { kind: "palm", tone: "ivory" },
   },
   {
@@ -79,7 +79,7 @@ export const STORY = [
     text: "The sap is simmered over wood fire until it thickens, then set in moulds as Karupatti — the pure, unrefined palm jaggery.",
     tag: "The essence",
     icon: "diya",
-    image: "/images/journey/step-2.webp",
+    image: "/images/journey/step-2.webp?v=20261201",
     art: { kind: "jaggery", tone: "beige" },
   },
   {
@@ -90,7 +90,7 @@ export const STORY = [
     text: "Our recipes come from family kitchens across Tamil Nadu — measured, mindful and perfected over generations of festivals.",
     tag: "The recipe",
     icon: "mortar",
-    image: "/images/journey/step-3.webp",
+    image: "/images/journey/step-3.webp?v=20261201",
     art: { kind: "pot", tone: "ivory" },
   },
   {
@@ -101,7 +101,7 @@ export const STORY = [
     text: "Grandmas’ time-tested methods, a touch of patience and the right ingredients come together to create unforgettable sweets.",
     tag: "The craft",
     icon: "chef",
-    image: "/images/journey/step-4.webp",
+    image: "/images/journey/step-4.webp?v=20261201",
     art: { kind: "halwa", tone: "beige" },
   },
   {
@@ -112,15 +112,15 @@ export const STORY = [
     text: "Finished sweets are packed with care, carrying the richness of our heritage to your celebrations, homes and special moments.",
     tag: "To your plate",
     icon: "gift",
-    image: "/images/journey/step-5.webp",
+    image: "/images/journey/step-5.webp?v=20261201",
     art: { kind: "tin", tone: "cocoa" },
   },
 ]
 
 export const CRAFT = [
-  { time: '01 · 05:00 AM', title: 'The Morning Nectar Tap', text: 'Fresh palm sap is drawn before dawn in earthen pots, then carried to the fire before the day warms.', image: '/images/brand/craft-1.webp', art: { kind: 'palm', tone: 'cocoa' } },
-  { time: '02 · 08:30 AM', title: 'The Bronze Uruli Simmer', text: 'Steady stirring in heavy bell-metal urulis over wood embers, reducing the syrup to a single-thread consistency.', image: '/images/brand/craft-2.webp', art: { kind: 'pot', tone: 'beige' } },
-  { time: '03 · 11:15 AM', title: 'The Master’s Ghee Pour', text: 'At just the right moment, hot ghee is folded in — the step that gives each sweet its crumb and gloss.', image: '/images/brand/craft-3.webp', art: { kind: 'halwa', tone: 'ivory' } },
+  { time: '01 · 05:00 AM', title: 'The Morning Nectar Tap', text: 'Fresh palm sap is drawn before dawn in earthen pots, then carried to the fire before the day warms.', image: '/images/brand/craft-1.webp?v=20261201', art: { kind: 'palm', tone: 'cocoa' } },
+  { time: '02 · 08:30 AM', title: 'The Bronze Uruli Simmer', text: 'Steady stirring in heavy bell-metal urulis over wood embers, reducing the syrup to a single-thread consistency.', image: '/images/brand/craft-2.webp?v=20261201', art: { kind: 'pot', tone: 'beige' } },
+  { time: '03 · 11:15 AM', title: 'The Master’s Ghee Pour', text: 'At just the right moment, hot ghee is folded in — the step that gives each sweet its crumb and gloss.', image: '/images/brand/craft-3.webp?v=20261201', art: { kind: 'halwa', tone: 'ivory' } },
 ]
 
 export const BRAND_VIDEO = { src: '/videos/brand-intro.mp4' }
